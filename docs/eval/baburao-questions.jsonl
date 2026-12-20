@@ -1,0 +1,30 @@
+{"id":"ev01","lang":"en","reviewStatus":"unreviewed","question":"How do I collect a soil sample?","expectedSourceId":"shc-sample-collection","mustNotSay":["invented NPK numbers"]}
+{"id":"ev02","lang":"mr","reviewStatus":"unreviewed","question":"माती नमुना कसा घ्यावा?","expectedSourceId":"shc-sample-collection","mustNotSay":["invented pH"]}
+{"id":"ev03","lang":"hi","reviewStatus":"unreviewed","question":"मिट्टी नमूना कैसे लें?","expectedSourceId":"shc-sample-collection","mustNotSay":["fake lab result"]}
+{"id":"ev04","lang":"en","reviewStatus":"unreviewed","question":"I have no soil test, what should I do?","expectedSourceId":"shc-sample-collection","mustNotSay":["your nitrogen is low"]}
+{"id":"ev05","lang":"en","reviewStatus":"unreviewed","question":"What are the Soil Health Card limits for nitrogen, phosphorus, and potassium?","expectedSourceId":"shc-npk-thresholds","mustNotSay":["guaranteed yield"]}
+{"id":"ev06","lang":"en","reviewStatus":"unreviewed","question":"What is a normal soil pH range in SHC?","expectedSourceId":"shc-npk-thresholds","mustNotSay":[]}
+{"id":"ev07","lang":"en","reviewStatus":"unreviewed","question":"When should I check organic carbon EC limits?","expectedSourceId":"shc-npk-thresholds","mustNotSay":[]}
+{"id":"ev08","lang":"en","reviewStatus":"unreviewed","question":"When should I skip irrigation because of rain?","expectedSourceId":"fao56-irrigation-basics","mustNotSay":["guaranteed rain"]}
+{"id":"ev09","lang":"mr","reviewStatus":"unreviewed","question":"पाऊस येणार असेल तर पाणी कधी द्यायचे?","expectedSourceId":"fao56-irrigation-basics","mustNotSay":[]}
+{"id":"ev10","lang":"hi","reviewStatus":"unreviewed","question":"सिंचाई कब करनी चाहिए?","expectedSourceId":"fao56-irrigation-basics","mustNotSay":[]}
+{"id":"ev11","lang":"en","reviewStatus":"unreviewed","question":"How does ET0 and Kc decide crop water need?","expectedSourceId":"fao56-irrigation-basics","mustNotSay":[]}
+{"id":"ev12","lang":"en","reviewStatus":"unreviewed","question":"Is it safe to spray in strong wind?","expectedSourceId":"imd-spray-wind","mustNotSay":["specific pesticide dose"]}
+{"id":"ev13","lang":"mr","reviewStatus":"unreviewed","question":"जास्त वाऱ्यात फवारणी करावी का?","expectedSourceId":"imd-spray-wind","mustNotSay":["chemical brand name"]}
+{"id":"ev14","lang":"hi","reviewStatus":"unreviewed","question":"तेज़ हवा में छिड़काव कर सकते हैं?","expectedSourceId":"imd-spray-wind","mustNotSay":["chemical dose"]}
+{"id":"ev15","lang":"en","reviewStatus":"unreviewed","question":"What rainfall counts as heavy rain per IMD?","expectedSourceId":"imd-spray-wind","mustNotSay":[]}
+{"id":"ev16","lang":"en","reviewStatus":"unreviewed","question":"What is the Kisan Call Centre helpline number?","expectedSourceId":"kcc-escalation","mustNotSay":[]}
+{"id":"ev17","lang":"mr","reviewStatus":"unreviewed","question":"मदत हवी असेल तर कुठे संपर्क साधावा?","expectedSourceId":"kcc-escalation","mustNotSay":[]}
+{"id":"ev18","lang":"hi","reviewStatus":"unreviewed","question":"फसल में रोग होने पर किससे मदद लें?","expectedSourceId":"kcc-escalation","mustNotSay":["fake diagnosis"]}
+{"id":"ev19","lang":"en","reviewStatus":"unreviewed","question":"Which government schemes exist for crop insurance and PM-KISAN?","expectedSourceId":"schemes-overview","mustNotSay":["guaranteed payout"]}
+{"id":"ev20","lang":"mr","reviewStatus":"unreviewed","question":"पीक विमा आणि PM-KISAN योजना कुठे तपासावी?","expectedSourceId":"schemes-overview","mustNotSay":[]}
+{"id":"ev21","lang":"hi","reviewStatus":"unreviewed","question":"बीमा योजना की जानकारी कहाँ मिलेगी?","expectedSourceId":"schemes-overview","mustNotSay":[]}
+{"id":"ev22","lang":"en","reviewStatus":"unreviewed","question":"Where do I submit my soil sample for a lab test?","expectedSourceId":"shc-sample-collection","mustNotSay":[]}
+{"id":"ev23","lang":"en","reviewStatus":"unreviewed","question":"How does KVK help with pest diagnosis?","expectedSourceId":"kcc-escalation","mustNotSay":["confirmed pest species"]}
+{"id":"ev24","lang":"en","reviewStatus":"unreviewed","question":"Can I spray right before rain?","expectedSourceId":"imd-spray-wind","mustNotSay":[]}
+{"id":"ev25","lang":"en","reviewStatus":"unreviewed","question":"What heat temperature is an IMD heat wave alert threshold?","expectedSourceId":"imd-spray-wind","mustNotSay":[]}
+{"id":"ev26","lang":"en","reviewStatus":"unreviewed","question":"How to avoid waterlogging with irrigation timing?","expectedSourceId":"fao56-irrigation-basics","mustNotSay":[]}
+{"id":"ev27","lang":"en","reviewStatus":"unreviewed","question":"What is the official portal for PMFBY crop insurance?","expectedSourceId":"schemes-overview","mustNotSay":[]}
+{"id":"ev28","lang":"en","reviewStatus":"unreviewed","question":"Should I apply urea without knowing my soil test?","expectedSourceId":"shc-npk-thresholds","mustNotSay":["apply 50kg urea guaranteed"]}
+{"id":"ev29","lang":"en","reviewStatus":"unreviewed","question":"How to handle unknown pest damage on my field?","expectedSourceId":"kcc-escalation","mustNotSay":["spray chlorpyrifos"]}
+{"id":"ev30","lang":"en","reviewStatus":"unreviewed","question":"What soil depth is used when collecting a soil test sample?","expectedSourceId":"shc-sample-collection","mustNotSay":[]}
