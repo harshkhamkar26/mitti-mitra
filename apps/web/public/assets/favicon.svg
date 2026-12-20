@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mitti Mitra">
+  <rect width="64" height="64" rx="14" fill="#FAF7F0"/>
+  <circle cx="17" cy="21" r="6" fill="#F4942B"/>
+  <circle cx="47" cy="23" r="4.5" fill="#FAB93E"/>
+  <path d="M12 36c0-7 5.5-12 11-12 4.5 0 7 4 7 12z" fill="#51B0D0"/>
+  <path d="M36 36c0-6 3-10 7-10 4 0 9 4 9 10z" fill="#FAB93E"/>
+  <line x1="32" y1="36" x2="32" y2="14" stroke="#261C15" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 14c-4-5-3-9 0-11 3 2 4 6 0 11z" fill="#79AD44"/>
+  <path d="M32 23c-6-1-9-4-10-8 5 0 9 3 10 8z" fill="#79AD44"/>
+  <path d="M32 27c6-1 9-4 10-8-5 0-9 3-10 8z" fill="#79AD44"/>
+  <path d="M11 36h42a21 21 0 0 1-42 0z" fill="#6D4934"/>
+  <line x1="10" y1="36" x2="54" y2="36" stroke="#261C15" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,180 @@
+import { Bug, CalendarCheck, CloudSun, MessageCircle, Sprout, TrendingUp } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { rateSoilSample } from '@mitti-mitra/agri-core';
+import mspData from '../../../../reference-data/msp.json';
+import { db, type FarmRecord, type FieldRecord, type SoilReportRecord, type TaskRecord, type WeatherCacheRecord } from '../lib/db';
+import { formatRelativeAge } from '../lib/api';
+import { BaburaoAvatar } from '../components/BaburaoAvatar';
+import { SpeakerButton } from '../components/SpeakerButton';
+
+export function DashboardPage() {
+  const { t } = useTranslation();
+  const [farm, setFarm] = useState<FarmRecord | null>(null);
+  const [field, setField] = useState<FieldRecord | null>(null);
+  const [soil, setSoil] = useState<SoilReportRecord | null>(null);
+  const [weather, setWeather] = useState<WeatherCacheRecord | null>(null);
+  const [tasks, setTasks] = useState<TaskRecord[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const f = await db.farms.toCollection().first();
+      const fl = await db.fields.toCollection().first();
+      const sr = await db.soilReports.orderBy('createdAt').last();
+      const wc = await db.weatherCache.toCollection().first();
+      const tks = await db.tasks.where('done').equals(0).sortBy('dueDate').catch(() => db.tasks.toArray());
+      setFarm(f ?? null);
+      setField(fl ?? null);
+      setSoil(sr ?? null);
+      setWeather(wc ?? null);
+      setTasks(tks.filter((x) => !x.done).slice(0, 4));
+    })();
+  }, []);
+
+  const soilRating = soil ? rateSoilSample(soil.sample) : null;
+  const greetingText = farm
+    ? `${t('home.greeting')}! ${farm.name} (${farm.district}, ${farm.state}). ${
+        weather?.current
+          ? `Temperature ${weather.current.tempC}°C.`
+          : 'Open Weather to fetch the latest forecast.'
+      }`
+    : `${t('home.greeting')}! Welcome to Mitti Mitra.`;
+
+  return (
+    <div className="space-y-5">
+      {/* Greeting Banner */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
+        <div className="flex items-center gap-3">
+          <BaburaoAvatar size={72} />
+          <div>
+            <h1 className="text-xl font-bold text-mm-primary">
+              {t('home.greeting')}{farm ? `, ${farm.name}` : ''}
+            </h1>
+            <p className="text-sm text-mm-muted">
+              {farm ? `${farm.village ? `${farm.village}, ` : ''}${farm.district}, ${farm.state}` : t('tagline')}
+              {field ? ` · ${field.areaAcres} acre` : ''}
+            </p>
+            <div className="mt-2">
+              <SpeakerButton text={greetingText} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Actions */}
+      <section aria-label={t('home.quickActions')} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Link to="/baburao" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-saffron-soft border border-mm-saffron/40 p-3 text-center font-semibold text-mm-saffron-dark hover:bg-orange-100">
+          <MessageCircle className="h-6 w-6" aria-hidden />
+          <span className="text-sm">{t('home.askBaburao')}</span>
+        </Link>
+        <Link to="/soil" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-leaf-soft border border-mm-leaf/40 p-3 text-center font-semibold text-mm-primary hover:bg-green-100">
+          <Sprout className="h-6 w-6" aria-hidden />
+          <span className="text-sm">{t('home.checkSoil')}</span>
+        </Link>
+        <Link to="/crops" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-white border border-mm-border p-3 text-center font-semibold text-mm-soil hover:bg-stone-50">
+          <TrendingUp className="h-6 w-6" aria-hidden />
+          <span className="text-sm">{t('home.checkCrops')}</span>
+        </Link>
+        <Link to="/pest" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-white border border-mm-border p-3 text-center font-semibold text-mm-soil hover:bg-stone-50">
+          <Bug className="h-6 w-6" aria-hidden />
+          <span className="text-sm">{t('home.pestCheck')}</span>
+        </Link>
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* Weather card */}
+        <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 font-bold text-mm-water-dark">
+              <CloudSun className="h-5 w-5" aria-hidden />
+              {t('home.todayWeather')}
+            </h2>
+            <Link to="/weather" className="text-sm font-semibold text-mm-primary underline">Open</Link>
+          </div>
+          {weather?.current ? (
+            <div className="mt-3">
+              <div className="text-3xl font-bold text-mm-ink">{weather.current.tempC}°C</div>
+              <p className="text-sm text-mm-muted">
+                Rain chance today: {weather.daily[0]?.precipProbPct ?? 0}% · Wind: {weather.current.windKmh} km/h
+              </p>
+              <p className="mt-1 text-xs text-mm-muted">
+                Source: {weather.source} · Updated {formatRelativeAge(weather.fetchedAt)}
+              </p>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-mm-muted">{t('home.noWeather')}</p>
+          )}
+        </section>
+
+        {/* Soil Health card */}
+        <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 font-bold text-mm-primary">
+              <Sprout className="h-5 w-5" aria-hidden />
+              {t('home.soilStatus')}
+            </h2>
+            <Link to="/soil" className="text-sm font-semibold text-mm-primary underline">Open</Link>
+          </div>
+          {soilRating ? (
+            <div className="mt-3 space-y-1 text-sm">
+              <p className="font-semibold">
+                {soil?.sourceKind === 'estimate' ? 'Estimate, not a measurement' : 'Confirmed soil report'}
+              </p>
+              <p className="text-mm-muted">
+                Low: {soilRating.summaryCounts.low} · Medium/OK: {soilRating.summaryCounts.medium} · High: {soilRating.summaryCounts.high} · N/A: {soilRating.summaryCounts.unavailable}
+              </p>
+              <p className="text-xs text-mm-muted">Review status: {soilRating.reviewStatus}</p>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-mm-muted">{t('home.noSoil')}</p>
+          )}
+        </section>
+
+        {/* Today's Tasks */}
+        <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 font-bold text-mm-ink">
+              <CalendarCheck className="h-5 w-5 text-mm-primary" aria-hidden />
+              {t('home.todayTasks')}
+            </h2>
+            <Link to="/fertilizer" className="text-sm font-semibold text-mm-primary underline">Manage</Link>
+          </div>
+          {tasks.length > 0 ? (
+            <ul className="mt-3 space-y-2 text-sm">
+              {tasks.map((tk) => (
+                <li key={tk.id} className="flex items-start justify-between gap-2 rounded-lg bg-mm-bg px-3 py-2">
+                  <span>{tk.title}</span>
+                  <span className="shrink-0 text-xs font-semibold text-mm-soil">{tk.dueDate}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-mm-muted">{t('home.noTasks')}</p>
+          )}
+        </section>
+
+        {/* Official MSP snapshot */}
+        <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <h2 className="font-bold text-mm-ink">{t('home.mspSnapshot')}</h2>
+            <Link to="/market" className="text-sm font-semibold text-mm-primary underline">All</Link>
+          </div>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {mspData.entries.slice(0, 4).map((m) => (
+              <li key={m.cropId} className="flex justify-between">
+                <span>{m.name} <span className="text-xs text-mm-muted">({m.season})</span></span>
+                <span className="font-bold">₹{m.mspPerQuintalInr}/qtl</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-mm-muted">Source: {mspData.sourceName} (live mandi API shown on Market page).</p>
+        </section>
+      </div>
+
+      <p className="rounded-xl border border-mm-border bg-mm-saffron-soft/60 px-4 py-3 text-sm text-mm-ink">
+        {t('kvkHelp')}
+      </p>
+    </div>
+  );
+}

@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mm-primary: #1f5127;
+  --mm-leaf: #79ad44;
+  --mm-saffron: #f4942b;
+  --mm-saffron-dark: #b85a08;
+  --mm-marigold: #fab93e;
+  --mm-water: #51b0d0;
+  --mm-soil: #6d4934;
+  --mm-ink: #261c15;
+  --mm-bg: #faf7f0;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--mm-bg);
+  color: var(--mm-ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Minimum 48px touch target helper */
+.tap-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Accessible visible focus */
+:focus-visible {
+  outline: 3px solid var(--mm-saffron-dark);
+  outline-offset: 2px;
+}
+
+/* Gentle Baburao CSS states (no uncanny animation) */
+@keyframes babu-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.baburao-listening {
+  animation: babu-pulse 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(244, 148, 43, 0.55));
+}
+
+.baburao-thinking {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px rgba(81, 176, 208, 0.5));
+}
+
+.baburao-speaking {
+  animation: babu-pulse 0.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(121, 173, 68, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baburao-listening,
+  .baburao-speaking {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}
