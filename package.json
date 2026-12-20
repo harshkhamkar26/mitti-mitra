@@ -1,0 +1,30 @@
+{
+  "name": "mitti-mitra",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Farmer-first, offline-capable, honest agricultural intelligence for India",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@mitti-mitra/web",
+    "dev:api": "npm run dev --workspace=@mitti-mitra/api",
+    "build": "npm run build --workspace=@mitti-mitra/agri-core && npm run build --workspace=@mitti-mitra/web && npm run build --workspace=@mitti-mitra/api",
+    "preview": "npm run preview --workspace=@mitti-mitra/web",
+    "lint": "eslint packages apps --ext .ts,.tsx",
+    "typecheck": "npm run typecheck --workspace=@mitti-mitra/agri-core && npm run typecheck --workspace=@mitti-mitra/web && npm run typecheck --workspace=@mitti-mitra/api",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval:baburao": "node apps/api/scripts/eval-baburao.mjs",
+    "audit:prod": "npm audit --omit=dev",
+    "secret-scan": "node scripts/secret-scan.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.9.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,18 @@
+title = "Mitti Mitra Gitleaks Secret Scan Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "google-gemini-api-key"
+description = "Detects Google / Gemini API keys"
+regex = '''AIza[0-9A-Za-z\-_]{35}'''
+tags = ["key", "gemini", "google"]
+
+[allowlist]
+description = "Exclude examples and docs placeholders"
+paths = [
+  '''\.env\.example$''',
+  '''\.gitleaks\.toml$''',
+  '''scripts/secret-scan\.mjs$''',
+]
