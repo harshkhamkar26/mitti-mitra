@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "land-units",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "standardUnits": {
+    "acre": {
+      "label": "Acre",
+      "sqMeters": 4046.8564224,
+      "acres": 1,
+      "hectares": 0.40468564224,
+      "gunthas": 40,
+      "source": "SI / Imperial international acre definition (1 acre = 4,840 sq yd = 40 guntha)"
+    },
+    "guntha": {
+      "label": "Guntha",
+      "sqMeters": 101.17141056,
+      "acres": 0.025,
+      "hectares": 0.010117141056,
+      "gunthas": 1,
+      "source": "Maharashtra & Karnataka land revenue standard (40 guntha = 1 acre; 1 guntha = 1,089 sq ft)"
+    },
+    "hectare": {
+      "label": "Hectare",
+      "sqMeters": 10000,
+      "acres": 2.4710538147,
+      "hectares": 1,
+      "gunthas": 98.842152587,
+      "source": "SI metric area unit (10,000 sq m)"
+    }
+  },
+  "stateBighaToAcres": {
+    "uttar_pradesh_pucca": {
+      "state": "Uttar Pradesh",
+      "variant": "Pucca Bigha",
+      "sqFeet": 27225,
+      "acresPerBigha": 0.625,
+      "note": "Western UP sometimes uses smaller Kachcha Bigha (~0.156 acre). Confirm against local 7/12 or Khatauni record.",
+      "sourceUrl": "https://achalsampada.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "rajasthan_pucca": {
+      "state": "Rajasthan",
+      "variant": "Pucca Bigha",
+      "sqFeet": 27225,
+      "acresPerBigha": 0.625,
+      "note": "Standard official Rajasthan Bigha.",
+      "sourceUrl": "https://achalsampada.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "rajasthan_kachcha": {
+      "state": "Rajasthan",
+      "variant": "Kachcha Bigha",
+      "sqFeet": 17424,
+      "acresPerBigha": 0.4,
+      "note": "Used in some rural areas of Rajasthan.",
+      "sourceUrl": "https://farmlandindia.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "bihar": {
+      "state": "Bihar",
+      "variant": "Standard Bigha (20 Katha)",
+      "sqFeet": 27225,
+      "acresPerBigha": 0.625,
+      "note": "Local katha size can vary by district in Bihar.",
+      "sourceUrl": "https://housing.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "gujarat": {
+      "state": "Gujarat",
+      "variant": "Vigha (16 Guntha)",
+      "sqFeet": 17424,
+      "acresPerBigha": 0.4,
+      "note": "1 Gujarat Vigha = 16 Guntha = 0.4 acre (~2.5 vigha per acre).",
+      "sourceUrl": "https://tatacapital.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "punjab_haryana": {
+      "state": "Punjab / Haryana",
+      "variant": "Bigha (4 Kanal)",
+      "sqFeet": 9075,
+      "acresPerBigha": 0.2083,
+      "note": "Revenue records primarily use Acre, Kanal, and Marla.",
+      "sourceUrl": "https://squareyards.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "west_bengal": {
+      "state": "West Bengal",
+      "variant": "Standard Bigha (20 Katha)",
+      "sqFeet": 14400,
+      "acresPerBigha": 0.3306,
+      "note": "Approximately 3 West Bengal bighas equal 1 acre.",
+      "sourceUrl": "https://squareyards.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    "maharashtra": {
+      "state": "Maharashtra",
+      "variant": "Not a standard revenue unit",
+      "sqFeet": null,
+      "acresPerBigha": null,
+      "note": "Maharashtra uses Guntha and Acre (40 gunthas = 1 acre) on 7/12 (Satbara) extracts, not Bigha.",
+      "sourceUrl": "https://squareyards.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    }
+  }
+}

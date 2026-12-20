@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "msp",
+  "sourceName": "Press Information Bureau (PIB), Government of India",
+  "sourceUrl": "https://pib.gov.in",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "note": "Values reflect officially announced MSPs verified via PIB releases. Unverified entries are left null intentionally.",
+  "entries": [
+    { "cropId": "rice", "name": "Paddy (Common)", "season": "Kharif 2026-27", "mspPerQuintalInr": 2441, "releaseDate": "2026-05-13", "sourceUrl": "https://pib.gov.in" },
+    { "cropId": "soybean", "name": "Soybean (Yellow)", "season": "Kharif 2026-27", "mspPerQuintalInr": 5708, "releaseDate": "2026-05-13", "sourceUrl": "https://pib.gov.in" },
+    { "cropId": "tur", "name": "Tur (Arhar)", "season": "Kharif 2026-27", "mspPerQuintalInr": 8450, "releaseDate": "2026-05-13", "sourceUrl": "https://pib.gov.in" },
+    { "cropId": "maize", "name": "Maize", "season": "Kharif 2026-27", "mspPerQuintalInr": 2410, "releaseDate": "2026-05-13", "sourceUrl": "https://pib.gov.in" },
+    { "cropId": "cotton", "name": "Cotton (Medium Staple)", "season": "Kharif 2025-26", "mspPerQuintalInr": 7710, "releaseDate": "2025-05-28", "sourceUrl": "https://pib.gov.in", "note": "Kharif 2026-27 exact final rupee figure pending verification from official PIB table." },
+    { "cropId": "wheat", "name": "Wheat", "season": "Rabi 2027-28", "mspPerQuintalInr": 2610, "releaseDate": "2026-09-30", "sourceUrl": "https://pib.gov.in" },
+    { "cropId": "gram", "name": "Gram (Chana)", "season": "Rabi 2027-28", "mspPerQuintalInr": 5958, "releaseDate": "2026-09-30", "sourceUrl": "https://pib.gov.in" }
+  ]
+}

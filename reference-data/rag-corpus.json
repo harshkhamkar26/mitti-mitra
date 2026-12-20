@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "rag-corpus",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "licenseNote": "Concise factual summaries synthesized from public official Indian government / FAO documentation. Do not add copyrighted texts.",
+  "chunks": [
+    {
+      "id": "shc-sample-collection",
+      "topic": "soil",
+      "keywords": ["sample", "soil test", "collect", "no test", "lab", "kvk", "माती नमुना", "मिट्टी नमूना"],
+      "title": "How to collect a soil sample",
+      "content": "Take 8 to 10 sub-samples in a zig-zag pattern across one field using a clean spade or auger, 15 cm deep (remove surface litter first). Mix thoroughly in a clean bucket, remove stones, quarter down to about 500 g, shade-dry, label with field name and crop, and submit to your nearest Soil Testing Lab or KVK. Never sample right after applying fertilizer or manure.",
+      "sourceName": "Soil Health Card Scheme (GoI)",
+      "sourceUrl": "https://soilhealth.dac.gov.in"
+    },
+    {
+      "id": "shc-npk-thresholds",
+      "topic": "soil",
+      "keywords": ["nitrogen", "phosphorus", "potassium", "ph", "organic carbon", "ec", "shc", "rating", "urea", "युरिया", "यूरिया"],
+      "title": "Soil Health Card Rating Limits (ICAR-IISS)",
+      "content": "ICAR / SHC ratings: Organic Carbon low <0.50%, medium 0.50-0.75%, high >0.75%. Nitrogen low <280, medium 280-560, high >560 kg/ha. Phosphorus low <10, medium 10-25, high >25 kg/ha. Potassium low <120, medium 120-280, high >280 kg/ha. pH neutral is 6.5-7.0; acidic <6.5; alkaline/sodic >8.5. Use the Soil screen to calculate exact ratings for your own numbers.",
+      "sourceName": "ICAR-IISS / SHC",
+      "sourceUrl": "https://iiss.res.in"
+    },
+    {
+      "id": "fao56-irrigation-basics",
+      "topic": "irrigation",
+      "keywords": ["water", "irrigate", "irrigation", "rain", "moisture", "et0", "kc", "पाणी", "सिंचाई"],
+      "title": "When to irrigate (FAO-56 water balance)",
+      "content": "Crop water need equals reference evapotranspiration (ET0) multiplied by the crop stage coefficient (Kc). Effective rainfall reduces irrigation demand. If significant rain (>=5 mm with >=60% probability) is forecast, skip irrigation to save water and avoid waterlogging. Use the Weather & Irrigation screen to check your field's real Open-Meteo forecast.",
+      "sourceName": "FAO Irrigation & Drainage Paper No. 56",
+      "sourceUrl": "https://www.fao.org"
+    },
+    {
+      "id": "imd-spray-wind",
+      "topic": "weather",
+      "keywords": ["spray", "wind", "rain", "heat", "weather", "फवारणी", "छिड़काव"],
+      "title": "Weather safety for spraying",
+      "content": "Avoid spraying when wind speed exceeds 15 km/h to prevent drift and wasted product. Do not spray right before rain. In plains, IMD classifies temperatures >=40 C as heat-wave threshold conditions and >=64.5 mm/24h as heavy rain. Always wear protective gear and read the product label.",
+      "sourceName": "India Meteorological Department (IMD)",
+      "sourceUrl": "https://imd.gov.in"
+    },
+    {
+      "id": "kcc-escalation",
+      "topic": "support",
+      "keywords": ["help", "kvk", "call", "expert", "doctor", "pest", "disease", "helpline", "मदद", "मदत"],
+      "title": "Free Government Expert Support",
+      "content": "For uncertain crop problems, pest identification, or chemical recommendations, call the toll-free Kisan Call Centre at 1800-180-1551 (or short code 1551), or visit your nearest Krishi Vigyan Kendra (KVK). Always verify pesticide registration with CIB&RC for your crop before applying any chemical.",
+      "sourceName": "Kisan Call Centre / TNAU Agritech",
+      "sourceUrl": "https://tnau.ac.in"
+    },
+    {
+      "id": "schemes-overview",
+      "topic": "schemes",
+      "keywords": ["scheme", "pm-kisan", "pmfby", "insurance", "subsidy", "योजना", "विमा", "बीमा"],
+      "title": "Major Farmer Schemes",
+      "content": "Official portals: PM-KISAN income support (pmkisan.gov.in), PMFBY crop insurance (pmfby.gov.in), and Soil Health Card testing (soilhealth.dac.gov.in). Always check district cut-off dates and eligibility on the official government portals.",
+      "sourceName": "Government of India Agriculture Portals",
+      "sourceUrl": "https://pmkisan.gov.in"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "schemes",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "helpline": {
+    "name": "Kisan Call Centre (KCC)",
+    "tollFree": "1800-180-1551",
+    "shortCode": "1551",
+    "sourceUrl": "https://tnau.ac.in",
+    "lastVerifiedDate": "2026-12-20"
+  },
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "states": ["ALL"],
+      "crops": ["ALL"],
+      "maxAcres": null,
+      "summary": "Income support scheme for eligible landholding farmer families in India, transferred directly to Aadhaar-seeded bank accounts.",
+      "documents": ["Aadhaar card", "Landholding record (7/12 / Satbara / Khatauni)", "Bank passbook (Aadhaar-seeded)", "Active mobile number"],
+      "officialUrl": "https://pmkisan.gov.in",
+      "lastVerifiedDate": "2026-12-20",
+      "note": "Check current eligibility rules, eKYC status, and installment dates directly on pmkisan.gov.in."
+    },
+    {
+      "id": "pmfby",
+      "name": "PMFBY (Pradhan Mantri Fasal Bima Yojana)",
+      "states": ["ALL"],
+      "crops": ["ALL"],
+      "maxAcres": null,
+      "summary": "Government crop insurance scheme covering notified crops against natural calamities, pests, and diseases as per district notification.",
+      "documents": ["Aadhaar card", "Land record / tenancy agreement", "Sowing certificate or bank loan record", "Bank passbook"],
+      "officialUrl": "https://pmfby.gov.in",
+      "lastVerifiedDate": "2026-12-20",
+      "note": "Cut-off dates and notified crops vary by district and season. Verify on pmfby.gov.in or at your local bank / CSC."
+    },
+    {
+      "id": "soil-health-card",
+      "name": "Soil Health Card (SHC) Scheme",
+      "states": ["ALL"],
+      "crops": ["ALL"],
+      "maxAcres": null,
+      "summary": "Free or subsidized soil testing through government labs and Krishi Vigyan Kendras (KVK) covering 12 soil parameters.",
+      "documents": ["Aadhaar / basic farmer details", "Field location / survey number"],
+      "officialUrl": "https://soilhealth.dac.gov.in",
+      "lastVerifiedDate": "2026-12-20",
+      "note": "Contact your nearest Krishi Vigyan Kendra (KVK) or district agriculture office for sample collection camps."
+    }
+  ]
+}

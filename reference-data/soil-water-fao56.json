@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "soil-water-fao56-and-imd-alerts",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "soilTypes": {
+    "sand": {
+      "label": "Sandy soil",
+      "fc": 0.12,
+      "wp": 0.045,
+      "tawMmPerM": 75,
+      "source": "FAO-56 Table 19 midpoint (FC 0.07-0.17, WP 0.02-0.07)"
+    },
+    "sandy_loam": {
+      "label": "Sandy loam",
+      "fc": 0.23,
+      "wp": 0.12,
+      "tawMmPerM": 110,
+      "source": "FAO-56 Table 19 midpoint (FC 0.18-0.28, WP 0.08-0.16)"
+    },
+    "loam": {
+      "label": "Loam",
+      "fc": 0.25,
+      "wp": 0.12,
+      "tawMmPerM": 130,
+      "source": "FAO-56 Table 19 midpoint (FC 0.20-0.30, WP 0.07-0.17)"
+    },
+    "silt_loam": {
+      "label": "Silt loam",
+      "fc": 0.29,
+      "wp": 0.15,
+      "tawMmPerM": 140,
+      "source": "FAO-56 Table 19 midpoint (FC 0.22-0.36, WP 0.09-0.21)"
+    },
+    "clay_loam": {
+      "label": "Clay loam (medium black)",
+      "fc": 0.325,
+      "wp": 0.19,
+      "tawMmPerM": 135,
+      "source": "FAO-56 Table 19 midpoint (FC 0.27-0.38, WP 0.14-0.24)"
+    },
+    "clay": {
+      "label": "Clay (deep black cotton / Vertisol)",
+      "fc": 0.36,
+      "wp": 0.22,
+      "tawMmPerM": 140,
+      "source": "FAO-56 Table 19 midpoint (FC 0.32-0.40, WP 0.20-0.24)"
+    }
+  },
+  "weatherAlerts": {
+    "source": "India Meteorological Department (IMD) standard classifications",
+    "sourceUrl": "https://imd.gov.in",
+    "rainHeavyMm24h": 64.5,
+    "rainVeryHeavyMm24h": 115.6,
+    "rainSkipIrrigationProbPct": 60,
+    "rainSkipIrrigationMm": 5,
+    "heatPlainsTempC": 40,
+    "heatSevereAbsoluteC": 45,
+    "frostRiskMinTempC": 4,
+    "highWindSprayCutoffKmh": 15
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "fertilizer-rules",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "shcAdjustmentMultipliers": {
+    "low": 1.25,
+    "medium": 1.0,
+    "high": 0.75,
+    "source": "Soil Health Card / ICAR general guideline: increase ~25% when soil test is Low, keep RDF when Medium, reduce ~25% when High."
+  },
+  "fertilizerContent": {
+    "ureaN": 0.46,
+    "sspP2O5": 0.16,
+    "mopK2O": 0.60,
+    "note": "Standard Indian commercial nutrient fractions: Urea 46% N, Single Super Phosphate (SSP) 16% P2O5 (also contains ~11% S), Muriate of Potash (MOP) 60% K2O."
+  },
+  "rules": [
+    {
+      "cropId": "soybean",
+      "region": "Maharashtra",
+      "condition": "general",
+      "nKgHa": 30,
+      "p2o5KgHa": 75,
+      "k2oKgHa": 30,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 100, "pPct": 100, "kPct": 100 }
+      ],
+      "organicOptions": [
+        "FYM / well-rotted compost: 5 tonnes/ha (~2 tonnes/acre) before sowing",
+        "Seed treatment: Rhizobium japonicum + Phosphate Solubilizing Bacteria (PSB)"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "PDKV Akola / Maharashtra University Package of Practices",
+      "sourceUrl": "https://pdkv.ac.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    {
+      "cropId": "wheat",
+      "region": "Maharashtra",
+      "condition": "irrigated",
+      "nKgHa": 120,
+      "p2o5KgHa": 60,
+      "k2oKgHa": 40,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 50, "pPct": 100, "kPct": 100 },
+        { "dayOffset": 21, "stage": "Crown Root Initiation (CRI)", "nPct": 25, "pPct": 0, "kPct": 0 },
+        { "dayOffset": 45, "stage": "Tillering stage", "nPct": 25, "pPct": 0, "kPct": 0 }
+      ],
+      "organicOptions": [
+        "Well-rotted FYM or compost: 5-10 tonnes/ha (~2-4 tonnes/acre) incorporated during land prep",
+        "Vermicompost: 2 tonnes/ha (~0.8 tonnes/acre) option"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "MPKV Rahuri Package of Practices",
+      "sourceUrl": "https://mpkv.ac.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    {
+      "cropId": "cotton",
+      "region": "Maharashtra",
+      "condition": "irrigated",
+      "nKgHa": 100,
+      "p2o5KgHa": 50,
+      "k2oKgHa": 50,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 20, "pPct": 100, "kPct": 50 },
+        { "dayOffset": 30, "stage": "30 days after sowing (square initiation)", "nPct": 40, "pPct": 0, "kPct": 50 },
+        { "dayOffset": 60, "stage": "60 days after sowing (flowering)", "nPct": 40, "pPct": 0, "kPct": 0 }
+      ],
+      "organicOptions": [
+        "FYM / compost: 5-10 tonnes/ha (~2-4 tonnes/acre) before sowing",
+        "Green manuring with sunnhemp / dhaincha in rotation where feasible"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "PDKV Akola Package of Practices (Bt / Hybrid Cotton)",
+      "sourceUrl": "https://pdkv.ac.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    {
+      "cropId": "cotton",
+      "region": "Maharashtra",
+      "condition": "rainfed",
+      "nKgHa": 50,
+      "p2o5KgHa": 25,
+      "k2oKgHa": 25,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 50, "pPct": 100, "kPct": 100 },
+        { "dayOffset": 35, "stage": "Top-dressing (only if soil moist)", "nPct": 50, "pPct": 0, "kPct": 0 }
+      ],
+      "organicOptions": [
+        "FYM / compost: 5 tonnes/ha (~2 tonnes/acre) incorporated before monsoon",
+        "Azotobacter + PSB biofertilizers"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "PDKV Akola Package of Practices (Rainfed Hybrid Cotton)",
+      "sourceUrl": "https://pdkv.ac.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    {
+      "cropId": "tur",
+      "region": "Maharashtra",
+      "condition": "general",
+      "nKgHa": 25,
+      "p2o5KgHa": 50,
+      "k2oKgHa": 30,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 100, "pPct": 100, "kPct": 100 }
+      ],
+      "organicOptions": [
+        "FYM / compost: 5 tonnes/ha (~2 tonnes/acre)",
+        "Seed treatment: Rhizobium + PSB"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "Maharashtra Agricultural Universities (Tur RDF)",
+      "sourceUrl": "https://extensionjournal.com",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    },
+    {
+      "cropId": "gram",
+      "region": "Maharashtra",
+      "condition": "general",
+      "nKgHa": 25,
+      "p2o5KgHa": 50,
+      "k2oKgHa": 0,
+      "splits": [
+        { "dayOffset": 0, "stage": "Basal at sowing", "nPct": 100, "pPct": 100, "kPct": 0 }
+      ],
+      "organicOptions": [
+        "FYM / compost: 5 tonnes/ha (~2 tonnes/acre)",
+        "Seed treatment: Rhizobium + PSB (recommended for pulses)"
+      ],
+      "costPerAcreInr": null,
+      "sourceName": "MPKV Rahuri Package of Practices (Chickpea / Gram)",
+      "sourceUrl": "https://mpkv.ac.in",
+      "retrievedDate": "2026-12-20",
+      "reviewStatus": "needs_agronomist_review"
+    }
+  ]
+}

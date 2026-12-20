@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "soil-bands",
+  "sourceName": "Government of India Soil Health Card (SHC) Scheme / ICAR-IISS Critical Limits",
+  "sourceUrl": "https://iiss.res.in",
+  "secondarySourceUrl": "https://soilhealth.dac.gov.in",
+  "retrievedDate": "2026-12-20",
+  "reviewStatus": "needs_agronomist_review",
+  "parameters": {
+    "ph": {
+      "label": "Soil pH",
+      "unit": "1:2 water suspension",
+      "minValid": 3.0,
+      "maxValid": 11.0,
+      "bands": [
+        { "status": "low", "label": "Acidic", "maxExclusive": 6.5, "adviceKey": "soil.advice.phAcidic" },
+        { "status": "medium", "label": "Neutral (Ideal)", "minInclusive": 6.5, "maxInclusive": 7.0, "adviceKey": "soil.advice.phNeutral" },
+        { "status": "high", "label": "Slightly Alkaline", "minExclusive": 7.0, "maxInclusive": 8.5, "adviceKey": "soil.advice.phMildAlkaline" },
+        { "status": "high", "label": "Alkaline / Sodic", "minExclusive": 8.5, "adviceKey": "soil.advice.phAlkaline" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "ec": {
+      "label": "Electrical Conductivity (EC)",
+      "unit": "dS/m",
+      "minValid": 0,
+      "maxValid": 20,
+      "bands": [
+        { "status": "medium", "label": "Normal", "maxExclusive": 1.0, "adviceKey": "soil.advice.ecNormal" },
+        { "status": "low", "label": "Critical for germination", "minInclusive": 1.0, "maxInclusive": 2.0, "adviceKey": "soil.advice.ecModerate" },
+        { "status": "high", "label": "Injurious / Saline", "minExclusive": 2.0, "adviceKey": "soil.advice.ecHigh" }
+      ],
+      "sourceUrl": "https://tnau.ac.in"
+    },
+    "oc": {
+      "label": "Organic Carbon (OC)",
+      "unit": "%",
+      "minValid": 0,
+      "maxValid": 10,
+      "bands": [
+        { "status": "low", "label": "Low", "maxExclusive": 0.5, "adviceKey": "soil.advice.ocLow" },
+        { "status": "medium", "label": "Medium", "minInclusive": 0.5, "maxInclusive": 0.75, "adviceKey": "soil.advice.ocMedium" },
+        { "status": "high", "label": "High", "minExclusive": 0.75, "adviceKey": "soil.advice.ocHigh" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "n": {
+      "label": "Available Nitrogen (N)",
+      "unit": "kg/ha",
+      "minValid": 0,
+      "maxValid": 1500,
+      "bands": [
+        { "status": "low", "label": "Low", "maxExclusive": 280, "adviceKey": "soil.advice.nLow" },
+        { "status": "medium", "label": "Medium", "minInclusive": 280, "maxInclusive": 560, "adviceKey": "soil.advice.nMedium" },
+        { "status": "high", "label": "High", "minExclusive": 560, "adviceKey": "soil.advice.nHigh" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "p": {
+      "label": "Available Phosphorus (P)",
+      "unit": "kg/ha",
+      "minValid": 0,
+      "maxValid": 200,
+      "bands": [
+        { "status": "low", "label": "Low", "maxExclusive": 10, "adviceKey": "soil.advice.pLow" },
+        { "status": "medium", "label": "Medium", "minInclusive": 10, "maxInclusive": 25, "adviceKey": "soil.advice.pMedium" },
+        { "status": "high", "label": "High", "minExclusive": 25, "adviceKey": "soil.advice.pHigh" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "k": {
+      "label": "Available Potassium (K)",
+      "unit": "kg/ha",
+      "minValid": 0,
+      "maxValid": 1500,
+      "bands": [
+        { "status": "low", "label": "Low", "maxExclusive": 120, "adviceKey": "soil.advice.kLow" },
+        { "status": "medium", "label": "Medium", "minInclusive": 120, "maxInclusive": 280, "adviceKey": "soil.advice.kMedium" },
+        { "status": "high", "label": "High", "minExclusive": 280, "adviceKey": "soil.advice.kHigh" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "s": {
+      "label": "Available Sulphur (S)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 200,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 10, "adviceKey": "soil.advice.sLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 10, "adviceKey": "soil.advice.sOk" }
+      ],
+      "sourceUrl": "https://dac.gov.in"
+    },
+    "zn": {
+      "label": "Zinc (Zn)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 50,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 0.6, "adviceKey": "soil.advice.znLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 0.6, "adviceKey": "soil.advice.microOk" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "fe": {
+      "label": "Iron (Fe)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 100,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 4.5, "adviceKey": "soil.advice.feLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 4.5, "adviceKey": "soil.advice.microOk" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "cu": {
+      "label": "Copper (Cu)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 50,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 0.2, "adviceKey": "soil.advice.cuLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 0.2, "adviceKey": "soil.advice.microOk" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "mn": {
+      "label": "Manganese (Mn)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 100,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 2.0, "adviceKey": "soil.advice.mnLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 2.0, "adviceKey": "soil.advice.microOk" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    },
+    "b": {
+      "label": "Boron (B)",
+      "unit": "mg/kg (ppm)",
+      "minValid": 0,
+      "maxValid": 20,
+      "bands": [
+        { "status": "low", "label": "Deficient", "maxExclusive": 0.5, "adviceKey": "soil.advice.bLow" },
+        { "status": "medium", "label": "Sufficient", "minInclusive": 0.5, "adviceKey": "soil.advice.microOk" }
+      ],
+      "sourceUrl": "https://iiss.res.in"
+    }
+  }
+}
