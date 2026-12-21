@@ -14,7 +14,7 @@
     "build": "npm run build --workspace=@mitti-mitra/agri-core && npm run build --workspace=@mitti-mitra/web && npm run build --workspace=@mitti-mitra/api",
     "preview": "npm run preview --workspace=@mitti-mitra/web",
     "lint": "eslint packages apps --ext .ts,.tsx",
-    "typecheck": "npm run typecheck --workspace=@mitti-mitra/agri-core && npm run typecheck --workspace=@mitti-mitra/web && npm run typecheck --workspace=@mitti-mitra/api",
+    "typecheck": "npm run build --workspace=@mitti-mitra/agri-core && npm run typecheck --workspace=@mitti-mitra/agri-core && npm run typecheck --workspace=@mitti-mitra/web && npm run typecheck --workspace=@mitti-mitra/api",
     "test": "vitest run",
     "test:watch": "vitest",
     "eval:baburao": "node apps/api/scripts/eval-baburao.mjs",
