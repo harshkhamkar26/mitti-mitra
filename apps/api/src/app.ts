@@ -36,6 +36,7 @@ import {
   verifyToken,
   type OtpRecord,
 } from './security.js';
+import { registerV3Routes } from './v3-routes.js';
 
 function loadRefJson<T>(relativePath: string): T | null {
   const candidates = [
@@ -364,6 +365,8 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
     const res = await speechProvider.transcribe(parsed.data.audioBase64, parsed.data.language);
     return reply.send(res);
   });
+
+  registerV3Routes(app, config);
 
   return app;
 }

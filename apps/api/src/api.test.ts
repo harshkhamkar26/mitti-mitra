@@ -92,4 +92,23 @@ describe('api security & honest provider-not-configured tests', () => {
     expect(body.text).toContain('Soil Health Card');
     await app.close();
   });
+
+  it('v3 endpoints expose honest satellite status and idempotent sync deduplication', async () => {
+    const app = await buildApp(loadConfig({ NODE_ENV: 'test' }));
+    const sat = await app.inject({ method: 'GET', url: '/api/v3/satellite?plotId=p1' });
+    expect(sat.statusCode).toBe(200);
+    expect(sat.json().status).toBe('not_configured');
+    expect(sat.json().observation).toBeNull();
+
+    const batch = {
+      events: [
+        { eventId: 'evt-12345678', entityType: 'ledger', entityId: 'l1', operation: 'create', clientUpdatedAt: new Date().toISOString() },
+      ],
+    };
+    const sync1 = await app.inject({ method: 'POST', url: '/api/v3/sync', payload: batch });
+    expect(sync1.json().results[0].status).toBe('accepted');
+    const sync2 = await app.inject({ method: 'POST', url: '/api/v3/sync', payload: batch });
+    expect(sync2.json().results[0].status).toBe('duplicate_ignored');
+    await app.close();
+  });
 });
