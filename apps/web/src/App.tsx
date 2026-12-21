@@ -17,6 +17,17 @@ const MarketSchemesPage = lazy(() => import('./pages/MarketSchemesPage').then((m
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const MorePage = lazy(() => import('./pages/MorePage').then((m) => ({ default: m.MorePage })));
 const ConverterPage = lazy(() => import('./pages/ConverterPage').then((m) => ({ default: m.ConverterPage })));
+const DigitalTwinPage = lazy(() => import('./pages/DigitalTwinPage').then((m) => ({ default: m.DigitalTwinPage })));
+const ActionPlannerPage = lazy(() => import('./pages/ActionPlannerPage').then((m) => ({ default: m.ActionPlannerPage })));
+const SatellitePage = lazy(() => import('./pages/SatellitePage').then((m) => ({ default: m.SatellitePage })));
+const ClimateRiskPage = lazy(() => import('./pages/ClimateRiskPage').then((m) => ({ default: m.ClimateRiskPage })));
+const FinancePage = lazy(() => import('./pages/FinancePage').then((m) => ({ default: m.FinancePage })));
+const FpoPage = lazy(() => import('./pages/FpoPage').then((m) => ({ default: m.FpoPage })));
+const TraceabilityPage = lazy(() => import('./pages/TraceabilityPage').then((m) => ({ default: m.TraceabilityPage })));
+const PublicLotPage = lazy(() => import('./pages/PublicLotPage').then((m) => ({ default: m.PublicLotPage })));
+const RecoveryVaultPage = lazy(() => import('./pages/RecoveryVaultPage').then((m) => ({ default: m.RecoveryVaultPage })));
+const ExpertsPage = lazy(() => import('./pages/ExpertsPage').then((m) => ({ default: m.ExpertsPage })));
+const ImpactPage = lazy(() => import('./pages/ImpactPage').then((m) => ({ default: m.ImpactPage })));
 
 function PageLoader() {
   return <div className="p-6 text-center text-sm text-mm-muted">Loading…</div>;
@@ -63,6 +74,17 @@ export function App() {
               <Route path="/pest" element={<PestTriagePage />} />
               <Route path="/market" element={<MarketSchemesPage />} />
               <Route path="/converter" element={<ConverterPage />} />
+              <Route path="/digital-twin" element={<DigitalTwinPage />} />
+              <Route path="/planner" element={<ActionPlannerPage />} />
+              <Route path="/satellite" element={<SatellitePage />} />
+              <Route path="/risk" element={<ClimateRiskPage />} />
+              <Route path="/finance" element={<FinancePage />} />
+              <Route path="/fpo" element={<FpoPage />} />
+              <Route path="/traceability" element={<TraceabilityPage />} />
+              <Route path="/lot/:lotCode" element={<PublicLotPage />} />
+              <Route path="/recovery" element={<RecoveryVaultPage />} />
+              <Route path="/experts" element={<ExpertsPage />} />
+              <Route path="/impact" element={<ImpactPage />} />
               <Route path="/more" element={<MorePage />} />
               <Route path="/settings" element={<SettingsPage onReset={() => setOnboarded(false)} />} />
               <Route path="*" element={<Navigate to="/" replace />} />

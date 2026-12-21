@@ -1,8 +1,10 @@
 import { Calculator, ExternalLink, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { computeNetRealization } from '@mitti-mitra/agri-core';
 import mspData from '../../../../reference-data/msp.json';
 import schemesData from '../../../../reference-data/schemes.json';
 import { apiFetch } from '../lib/api';
+import { db, type BuyerOfferRecord } from '../lib/db';
 
 interface MandiRow {
   state: string;
@@ -25,6 +27,32 @@ export function MarketSchemesPage() {
   const [cmpCropId, setCmpCropId] = useState(mspData.entries[0].cropId);
   const [offeredPrice, setOfferedPrice] = useState('');
   const [quantityQtl, setQuantityQtl] = useState('10');
+  const [transportCost, setTransportCost] = useState('0');
+  const [handlingCost, setHandlingCost] = useState('0');
+  const [buyerLabel, setBuyerLabel] = useState('');
+  const [savedOffers, setSavedOffers] = useState<BuyerOfferRecord[]>([]);
+
+  const loadOffers = async () => setSavedOffers(await db.buyerOffers.toArray());
+  useEffect(() => {
+    loadOffers();
+  }, []);
+
+  const saveOffer = async () => {
+    const p = Number(offeredPrice);
+    if (!Number.isFinite(p) || p <= 0) return;
+    await db.buyerOffers.put({
+      id: `offer_${Date.now()}`,
+      commodity: selectedMsp.name,
+      buyerLabel: buyerLabel.trim() || 'Recorded Buyer Offer',
+      offeredPricePerQtl: p,
+      quantityQtl: Math.max(0.5, Number(quantityQtl) || 1),
+      transportCostInr: Math.max(0, Number(transportCost) || 0),
+      handlingCostInr: Math.max(0, Number(handlingCost) || 0),
+      offeredOn: new Date().toISOString().slice(0, 10),
+    });
+    setBuyerLabel('');
+    await loadOffers();
+  };
 
   const fetchMandi = async () => {
     setLoading(true);
@@ -59,8 +87,15 @@ export function MarketSchemesPage() {
   const offeredNum = Number(offeredPrice);
   const qtyNum = Number(quantityQtl);
   const hasComparison = offeredPrice.trim() !== '' && Number.isFinite(offeredNum) && offeredNum > 0;
-  const diffPerQtl = hasComparison ? offeredNum - selectedMsp.mspPerQuintalInr : 0;
-  const totalDiff = hasComparison && Number.isFinite(qtyNum) && qtyNum > 0 ? diffPerQtl * qtyNum : 0;
+  const netReal = hasComparison
+    ? computeNetRealization({
+        offeredPricePerQtl: offeredNum,
+        quantityQtl: Number.isFinite(qtyNum) && qtyNum > 0 ? qtyNum : 1,
+        transportCostInr: Number(transportCost) || 0,
+        handlingCostInr: Number(handlingCost) || 0,
+        mspPerQtl: selectedMsp.mspPerQuintalInr,
+      })
+    : null;
 
   return (
     <div className="space-y-5">
@@ -91,18 +126,48 @@ export function MarketSchemesPage() {
             Quantity (quintals)
             <input type="number" min="0" step="0.5" value={quantityQtl} onChange={(e) => setQuantityQtl(e.target.value)} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
           </label>
+          <label className="block text-sm font-semibold">
+            Transport cost (₹ total)
+            <input type="number" min="0" value={transportCost} onChange={(e) => setTransportCost(e.target.value)} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
+          </label>
+          <label className="block text-sm font-semibold">
+            Handling cost (₹ total)
+            <input type="number" min="0" value={handlingCost} onChange={(e) => setHandlingCost(e.target.value)} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
+          </label>
+          <label className="block text-sm font-semibold">
+            Buyer label (optional)
+            <input value={buyerLabel} onChange={(e) => setBuyerLabel(e.target.value)} placeholder="e.g. Local Mandi Agent" className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
+          </label>
         </div>
-        {hasComparison && (
-          <div className="rounded-xl bg-white p-3 text-sm font-semibold">
-            {diffPerQtl >= 0 ? (
-              <span className="text-mm-primary">
-                ₹{offeredNum}/qtl is ₹{Math.abs(diffPerQtl).toFixed(0)}/qtl ABOVE official MSP (₹{selectedMsp.mspPerQuintalInr}/qtl). Total extra: +₹{Math.abs(totalDiff).toLocaleString('en-IN')}.
-              </span>
-            ) : (
-              <span className="text-amber-900">
-                ₹{offeredNum}/qtl is ₹{Math.abs(diffPerQtl).toFixed(0)}/qtl BELOW official MSP (₹{selectedMsp.mspPerQuintalInr}/qtl). Total shortfall: −₹{Math.abs(totalDiff).toLocaleString('en-IN')}.
-              </span>
+        {hasComparison && netReal && (
+          <div className="rounded-xl bg-white p-3 text-sm space-y-2">
+            <div className="font-semibold">
+              Effective net realization: <strong>₹{netReal.effectivePricePerQtlInr}/qtl</strong> (Gross ₹{netReal.grossInr.toLocaleString('en-IN')} − Deductions ₹{netReal.deductionsInr.toLocaleString('en-IN')} = Net ₹{netReal.netTotalInr.toLocaleString('en-IN')})
+            </div>
+            {netReal.vsMspPerQtlInr !== null && (
+              <div className={netReal.vsMspPerQtlInr >= 0 ? 'text-mm-primary font-semibold' : 'text-amber-900 font-semibold'}>
+                {netReal.vsMspPerQtlInr >= 0
+                  ? `₹${Math.abs(netReal.vsMspPerQtlInr).toFixed(0)}/qtl ABOVE official MSP (₹${selectedMsp.mspPerQuintalInr}/qtl).`
+                  : `₹${Math.abs(netReal.vsMspPerQtlInr).toFixed(0)}/qtl BELOW official MSP (₹${selectedMsp.mspPerQuintalInr}/qtl).`}
+              </div>
             )}
+            <button type="button" onClick={saveOffer} className="tap-target rounded-lg bg-mm-primary px-3 py-1.5 text-xs font-bold text-white">
+              Save Buyer Offer for Comparison
+            </button>
+          </div>
+        )}
+        {savedOffers.length > 0 && (
+          <div className="space-y-1 text-xs">
+            <strong>Saved buyer offers ({savedOffers.length}):</strong>
+            {savedOffers.map((o) => {
+              const nr = computeNetRealization(o);
+              return (
+                <div key={o.id} className="flex justify-between rounded bg-white px-2.5 py-1.5 border border-mm-border">
+                  <span>{o.buyerLabel} — {o.commodity} ({o.quantityQtl} qtl) {o.isDemo && <strong className="text-amber-800">[DEMO]</strong>}</span>
+                  <strong>Net ₹{nr.effectivePricePerQtlInr}/qtl</strong>
+                </div>
+              );
+            })}
           </div>
         )}
       </section>

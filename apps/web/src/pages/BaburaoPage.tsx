@@ -1,6 +1,7 @@
-import { Send, Trash2 } from 'lucide-react';
+import { CheckCircle2, Send, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { parseVoiceTransaction, type VoiceTransactionDraft } from '@mitti-mitra/agri-core';
 import { db, type ChatMessageRecord } from '../lib/db';
 import { apiFetch } from '../lib/api';
 import { answerWithLocalRag } from '../lib/localRag';
@@ -10,11 +11,11 @@ import { SpeakerButton } from '../components/SpeakerButton';
 
 const QUICK_PROMPTS = [
   'How do I collect a soil sample?',
+  'आज मी दोन गुंठे शेतामध्ये खत टाकलं आणि त्यासाठी ८५० रुपये खर्च झाले.',
   'When should I skip spraying due to wind?',
   'What are the Soil Health Card limits for NPK?',
   'Which government schemes help farmers?',
   'What is my current weather?',
-  'Tell me about my farm',
 ];
 
 export function BaburaoPage() {
@@ -22,6 +23,31 @@ export function BaburaoPage() {
   const [messages, setMessages] = useState<ChatMessageRecord[]>([]);
   const [input, setInput] = useState('');
   const [babuState, setBabuState] = useState<BaburaoState>('idle');
+  const [txDraft, setTxDraft] = useState<VoiceTransactionDraft | null>(null);
+  const [txSaved, setTxSaved] = useState<string | null>(null);
+
+  const confirmVoiceTx = async () => {
+    if (!txDraft || txDraft.amountInr === null) return;
+    const today = new Date().toISOString().slice(0, 10);
+    await db.ledger.put({
+      id: `led_voice_${Date.now()}`,
+      type: txDraft.type,
+      category: txDraft.category,
+      amountInr: txDraft.amountInr,
+      note: txDraft.originalTranscript,
+      occurredOn: today,
+    });
+    await db.activities.put({
+      id: `act_voice_${Date.now()}`,
+      activityType: txDraft.category === 'fertilizer' ? 'fertilizer' : txDraft.category === 'irrigation' ? 'irrigation' : txDraft.category === 'pesticide' ? 'spray' : 'observation',
+      title: `${txDraft.activitySummary} (₹${txDraft.amountInr})`,
+      details: txDraft.originalTranscript,
+      occurredOn: today,
+      createdAt: new Date().toISOString(),
+    });
+    setTxSaved(`Saved ₹${txDraft.amountInr} (${txDraft.category}) to Ledger & Farm History.`);
+    setTxDraft(null);
+  };
 
   const loadChats = async () => {
     const list = await db.chats.orderBy('createdAt').toArray();
@@ -41,6 +67,28 @@ export function BaburaoPage() {
     const text = textRaw.trim();
     if (!text) return;
     setInput('');
+    setTxSaved(null);
+
+    // Baburao Voice Intelligence 2.0: detect Marathi/Hindi/English transaction or diary entry
+    const parsedTx = parseVoiceTransaction(text);
+    if (parsedTx.intent === 'transaction' && parsedTx.amountInr !== null) {
+      setTxDraft(parsedTx);
+      const userMsg: ChatMessageRecord = {
+        id: `u_${Date.now()}`,
+        role: 'user',
+        text,
+        createdAt: new Date().toISOString(),
+      };
+      const botMsg: ChatMessageRecord = {
+        id: `b_${Date.now() + 1}`,
+        role: 'baburao',
+        text: `I understood a ${parsedTx.type} of ₹${parsedTx.amountInr} (${parsedTx.activitySummary}${parsedTx.areaValue && parsedTx.areaUnit ? `, ${parsedTx.areaValue} ${parsedTx.areaUnit}` : ''}). Please confirm in the box below before I save it to your Ledger.`,
+        createdAt: new Date().toISOString(),
+      };
+      await db.chats.bulkPut([userMsg, botMsg]);
+      setMessages((prev) => [...prev, userMsg, botMsg]);
+      return;
+    }
 
     const userMsg: ChatMessageRecord = {
       id: `u_${Date.now()}`,
@@ -207,6 +255,30 @@ export function BaburaoPage() {
           </div>
         ))}
       </div>
+
+      {/* Voice Transaction Confirmation Card */}
+      {txDraft && (
+        <section className="rounded-2xl border-2 border-mm-primary bg-mm-leaf-soft/60 p-4 space-y-2 text-sm">
+          <h2 className="font-bold text-mm-primary">Confirm Voice Transaction (not saved yet)</h2>
+          <p className="text-xs text-mm-muted">Original: &ldquo;{txDraft.originalTranscript}&rdquo;</p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-xs">
+            <div className="rounded bg-white p-2"><span className="text-mm-muted block">Amount</span><strong>₹{txDraft.amountInr}</strong></div>
+            <div className="rounded bg-white p-2"><span className="text-mm-muted block">Category</span><strong className="capitalize">{txDraft.category}</strong></div>
+            <div className="rounded bg-white p-2"><span className="text-mm-muted block">Area</span><strong>{txDraft.areaValue && txDraft.areaUnit ? `${txDraft.areaValue} ${txDraft.areaUnit}` : '—'}</strong></div>
+            <div className="rounded bg-white p-2"><span className="text-mm-muted block">Confidence</span><strong className="capitalize">{txDraft.confidence}</strong></div>
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={confirmVoiceTx} className="tap-target inline-flex items-center gap-1.5 rounded-xl bg-mm-primary px-4 py-2 text-xs font-bold text-white">
+              <CheckCircle2 className="h-4 w-4" aria-hidden />
+              Confirm &amp; Save to Ledger
+            </button>
+            <button type="button" onClick={() => setTxDraft(null)} className="tap-target rounded-xl border border-mm-border bg-white px-4 py-2 text-xs font-semibold">
+              Cancel
+            </button>
+          </div>
+        </section>
+      )}
+      {txSaved && <p className="rounded-lg bg-mm-leaf-soft px-3 py-2 text-sm font-semibold text-mm-primary">{txSaved}</p>}
 
       {/* Voice-first composer */}
       <form

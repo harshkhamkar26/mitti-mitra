@@ -1,4 +1,4 @@
-import { Bug, CalendarCheck, CloudSun, MessageCircle, Settings2, Sprout, TrendingUp } from 'lucide-react';
+import { Bug, CalendarCheck, ClipboardCheck, CloudSun, Layers, MessageCircle, Settings2, Sprout, TrendingUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -113,23 +113,30 @@ export function DashboardPage() {
 
       {/* Quick Actions */}
       <section aria-label={t('home.quickActions')} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Link to="/digital-twin" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-leaf-soft border border-mm-leaf/40 p-3 text-center font-semibold text-mm-primary hover:bg-green-100">
+          <Layers className="h-6 w-6" aria-hidden />
+          <span className="text-sm">Digital Twin</span>
+        </Link>
+        <Link to="/planner" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-water-soft border border-mm-water/40 p-3 text-center font-semibold text-mm-water-dark hover:bg-sky-100">
+          <ClipboardCheck className="h-6 w-6" aria-hidden />
+          <span className="text-sm">Action Planner</span>
+        </Link>
         <Link to="/baburao" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-saffron-soft border border-mm-saffron/40 p-3 text-center font-semibold text-mm-saffron-dark hover:bg-orange-100">
           <MessageCircle className="h-6 w-6" aria-hidden />
           <span className="text-sm">{t('home.askBaburao')}</span>
-        </Link>
-        <Link to="/soil" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-mm-leaf-soft border border-mm-leaf/40 p-3 text-center font-semibold text-mm-primary hover:bg-green-100">
-          <Sprout className="h-6 w-6" aria-hidden />
-          <span className="text-sm">{t('home.checkSoil')}</span>
-        </Link>
-        <Link to="/crops" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-white border border-mm-border p-3 text-center font-semibold text-mm-soil hover:bg-stone-50">
-          <TrendingUp className="h-6 w-6" aria-hidden />
-          <span className="text-sm">{t('home.checkCrops')}</span>
         </Link>
         <Link to="/pest" className="tap-target flex flex-col items-center gap-1.5 rounded-xl bg-white border border-mm-border p-3 text-center font-semibold text-mm-soil hover:bg-stone-50">
           <Bug className="h-6 w-6" aria-hidden />
           <span className="text-sm">{t('home.pestCheck')}</span>
         </Link>
       </section>
+      <div className="flex flex-wrap gap-2 text-xs">
+        <Link to="/soil" className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-white px-3 py-1.5 font-semibold text-mm-primary"><Sprout className="h-3.5 w-3.5" aria-hidden /> Soil</Link>
+        <Link to="/crops" className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-white px-3 py-1.5 font-semibold text-mm-primary"><TrendingUp className="h-3.5 w-3.5" aria-hidden /> Best Crops</Link>
+        <Link to="/finance" className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-white px-3 py-1.5 font-semibold text-mm-primary">Finance</Link>
+        <Link to="/traceability" className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-white px-3 py-1.5 font-semibold text-mm-primary">Traceability</Link>
+        <Link to="/fpo" className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-white px-3 py-1.5 font-semibold text-mm-primary">FPO</Link>
+      </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Weather card (auto-fetched live from Open-Meteo) */}
