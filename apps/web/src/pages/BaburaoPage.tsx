@@ -1,7 +1,7 @@
 import { CheckCircle2, Send, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { parseVoiceTransaction, type VoiceTransactionDraft } from '@mitti-mitra/agri-core';
+import { buildActionPlan, parseVoiceTransaction, type VoiceTransactionDraft } from '@mitti-mitra/agri-core';
 import { db, type ChatMessageRecord } from '../lib/db';
 import { apiFetch } from '../lib/api';
 import { answerWithLocalRag } from '../lib/localRag';
@@ -10,10 +10,10 @@ import { MicButton } from '../components/MicButton';
 import { SpeakerButton } from '../components/SpeakerButton';
 
 const QUICK_PROMPTS = [
-  'How do I collect a soil sample?',
+  'What should I do today?',
   'आज मी दोन गुंठे शेतामध्ये खत टाकलं आणि त्यासाठी ८५० रुपये खर्च झाले.',
+  'How do I collect a soil sample?',
   'When should I skip spraying due to wind?',
-  'What are the Soil Health Card limits for NPK?',
   'Which government schemes help farmers?',
   'What is my current weather?',
 ];
@@ -68,6 +68,47 @@ export function BaburaoPage() {
     if (!text) return;
     setInput('');
     setTxSaved(null);
+
+    // Baburao connects directly to the deterministic Action Planner for daily priorities
+    const qLower = text.toLowerCase();
+    if (qLower.includes('what should i do today') || qLower.includes('आज काय करायचे') || qLower.includes('आज क्या करें')) {
+      const farm = await db.farms.toCollection().first();
+      const plots = await db.fields.toArray();
+      const soilReports = await db.soilReports.toArray();
+      const weather = await db.weatherCache.toCollection().first();
+      const tasks = await db.tasks.toArray();
+      const ledgerCount = await db.ledger.count();
+      const plan = buildActionPlan({
+        farmId: farm?.id ?? 'default',
+        plots: plots.map((p) => ({
+          id: p.id,
+          name: p.name,
+          soilType: p.soilType,
+          currentCropId: p.currentCropId,
+          sowingDate: p.sowingDate,
+          hasSoilTest: soilReports.some((s) => s.fieldId === p.id && s.sourceKind !== 'estimate'),
+        })),
+        weatherForecast: weather?.daily,
+        weatherFetchedAt: weather?.fetchedAt ?? null,
+        weatherSource: weather?.source ?? null,
+        userTasks: tasks.map((tk) => ({ id: tk.id, title: tk.title, dueDate: tk.dueDate, done: tk.done, note: tk.note })),
+        hasLedgerEntries: ledgerCount > 0,
+      });
+      const top = plan.actions.filter((a) => a.status === 'pending').slice(0, 3);
+      const summary = top.length > 0
+        ? top.map((a, i) => `${i + 1}. [${a.priority.toUpperCase()}] ${a.title} — ${a.description}`).join('\n')
+        : 'No pending actions right now.';
+      const userMsg: ChatMessageRecord = { id: `u_${Date.now()}`, role: 'user', text, createdAt: new Date().toISOString() };
+      const botMsg: ChatMessageRecord = {
+        id: `b_${Date.now() + 1}`,
+        role: 'baburao',
+        text: `Here are your top priorities from the deterministic Action Planner (rule v${plan.ruleVersion}):\n\n${summary}\n\nOpen the Action Planner tab to inspect full evidence, formulas, and abstentions.`,
+        createdAt: new Date().toISOString(),
+      };
+      await db.chats.bulkPut([userMsg, botMsg]);
+      setMessages((prev) => [...prev, userMsg, botMsg]);
+      return;
+    }
 
     // Baburao Voice Intelligence 2.0: detect Marathi/Hindi/English transaction or diary entry
     const parsedTx = parseVoiceTransaction(text);

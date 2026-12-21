@@ -1,5 +1,6 @@
 import { Layers, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ALL_CROPS, convertLandArea, type LandUnit, type SoilTypeKey, type WaterNeed } from '@mitti-mitra/agri-core';
 import { db, type FarmActivityRecord, type FarmRecord, type FieldRecord, type SoilReportRecord } from '../lib/db';
 import { clearDemoScenario, loadIsolatedDemoScenario } from '../lib/demoMode';
@@ -268,6 +269,12 @@ export function DigitalTwinPage() {
                 Soil reports: {soilCount} · Water: {p.waterAvailability}
                 {p.sowingDate ? ` · Sown ${p.sowingDate}` : ''}
               </p>
+              <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-semibold text-mm-primary">
+                <Link to="/planner" onClick={(e) => e.stopPropagation()} className="underline">Action Plan</Link>
+                <Link to="/soil" onClick={(e) => e.stopPropagation()} className="underline">Soil</Link>
+                <Link to="/weather" onClick={(e) => e.stopPropagation()} className="underline">Weather</Link>
+                <Link to="/finance" onClick={(e) => e.stopPropagation()} className="underline">Finance</Link>
+              </div>
             </button>
           );
         })}

@@ -95,6 +95,18 @@ const en = {
     settings: 'Settings, Privacy & Status',
     settingsDesc: 'Language, data export, delete & API status',
   },
+  v3: {
+    digitalTwin: 'Digital Twin',
+    planner: 'Action Planner',
+    satellite: 'Satellite',
+    risk: 'Climate Risk',
+    finance: 'Finance',
+    fpo: 'FPO',
+    traceability: 'Traceability',
+    recovery: 'Recovery',
+    experts: 'Experts / KVK',
+    impact: 'Impact',
+  },
 };
 
 const hi = {
@@ -179,6 +191,18 @@ const hi = {
     settings: 'सेटिंग्स, गोपनीयता व स्थिति',
     settingsDesc: 'भाषा, डेटा डाउनलोड, मिटाएँ और API स्थिति',
   },
+  v3: {
+    digitalTwin: 'डिजिटल ट्विन',
+    planner: 'कार्य योजना',
+    satellite: 'उपग्रह',
+    risk: 'जलवायु जोखिम',
+    finance: 'वित्त',
+    fpo: 'FPO समूह',
+    traceability: 'ट्रेसेबिलिटी',
+    recovery: 'नुकसान सहायता',
+    experts: 'विशेषज्ञ / KVK',
+    impact: 'प्रभाव',
+  },
 };
 
 const mr = {
@@ -262,6 +286,18 @@ const mr = {
     marketDesc: 'Agmarknet स्थिती, PIB MSP व सरकारी योजना',
     settings: 'सेटिंग्ज, गोपनीयता व स्थिती',
     settingsDesc: 'भाषा, डेटा डाउनलोड, डिलीट आणि API स्थिती',
+  },
+  v3: {
+    digitalTwin: 'डिजिटल ट्विन',
+    planner: 'कृती आराखडा',
+    satellite: 'उपग्रह',
+    risk: 'हवामान धोका',
+    finance: 'अर्थव्यवस्था',
+    fpo: 'FPO गट',
+    traceability: 'ट्रेसेबिलिटी',
+    recovery: 'नुकसान मदत',
+    experts: 'तज्ज्ञ / KVK',
+    impact: 'प्रभाव',
   },
 };
 

@@ -4,7 +4,7 @@ import { computeNetRealization } from '@mitti-mitra/agri-core';
 import mspData from '../../../../reference-data/msp.json';
 import schemesData from '../../../../reference-data/schemes.json';
 import { apiFetch } from '../lib/api';
-import { db, type BuyerOfferRecord } from '../lib/db';
+import { db, type BuyerOfferRecord, type SchemeAppRecord } from '../lib/db';
 
 interface MandiRow {
   state: string;
@@ -31,11 +31,41 @@ export function MarketSchemesPage() {
   const [handlingCost, setHandlingCost] = useState('0');
   const [buyerLabel, setBuyerLabel] = useState('');
   const [savedOffers, setSavedOffers] = useState<BuyerOfferRecord[]>([]);
+  const [schemeApps, setSchemeApps] = useState<SchemeAppRecord[]>([]);
 
-  const loadOffers = async () => setSavedOffers(await db.buyerOffers.toArray());
+  const loadOffers = async () => {
+    setSavedOffers(await db.buyerOffers.toArray());
+    setSchemeApps(await db.schemeApps.toArray());
+  };
   useEffect(() => {
     loadOffers();
   }, []);
+
+  const toggleSchemeDoc = async (schemeId: string, doc: string) => {
+    const existing = schemeApps.find((a) => a.schemeId === schemeId);
+    const docs = existing?.checkedDocs ?? [];
+    const next = docs.includes(doc) ? docs.filter((d) => d !== doc) : [...docs, doc];
+    await db.schemeApps.put({
+      id: existing?.id ?? `sch_${schemeId}`,
+      schemeId,
+      status: existing?.status ?? 'preparing_docs',
+      checkedDocs: next,
+      updatedAt: new Date().toISOString(),
+    });
+    setSchemeApps(await db.schemeApps.toArray());
+  };
+
+  const setSchemeStatus = async (schemeId: string, status: SchemeAppRecord['status']) => {
+    const existing = schemeApps.find((a) => a.schemeId === schemeId);
+    await db.schemeApps.put({
+      id: existing?.id ?? `sch_${schemeId}`,
+      schemeId,
+      status,
+      checkedDocs: existing?.checkedDocs ?? [],
+      updatedAt: new Date().toISOString(),
+    });
+    setSchemeApps(await db.schemeApps.toArray());
+  };
 
   const saveOffer = async () => {
     const p = Number(offeredPrice);
@@ -265,28 +295,62 @@ export function MarketSchemesPage() {
 
       {/* Official Government Schemes */}
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-mm-primary">Government Schemes</h2>
-        {schemesData.schemes.map((s) => (
-          <article key={s.id} className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm space-y-2">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="font-bold text-mm-ink">{s.name}</h3>
-              <span className="text-xs text-mm-muted">Verified: {s.lastVerifiedDate}</span>
-            </div>
-            <p className="text-sm">{s.summary}</p>
-            <p className="text-xs text-mm-muted">
-              <strong>Documents:</strong> {s.documents.join(', ')}
-            </p>
-            <p className="text-xs text-mm-muted">{s.note}</p>
-            <a
-              href={s.officialUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="tap-target inline-flex items-center gap-1.5 text-sm font-semibold text-mm-primary underline"
-            >
-              Official Portal <ExternalLink className="h-4 w-4" aria-hidden />
-            </a>
-          </article>
-        ))}
+        <h2 className="text-lg font-bold text-mm-primary">Government Scheme Preparation Assistant</h2>
+        {schemesData.schemes.map((s) => {
+          const appRec = schemeApps.find((a) => a.schemeId === s.id);
+          const checked = appRec?.checkedDocs ?? [];
+          const missingCount = s.documents.filter((d) => !checked.includes(d)).length;
+          return (
+            <article key={s.id} className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm space-y-2.5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="font-bold text-mm-ink">{s.name}</h3>
+                <div className="flex items-center gap-2">
+                  <select
+                    aria-label={`Application status for ${s.name}`}
+                    value={appRec?.status ?? 'not_started'}
+                    onChange={(e) => setSchemeStatus(s.id, e.target.value as SchemeAppRecord['status'])}
+                    className="rounded-lg border border-mm-border bg-mm-bg px-2 py-1 text-xs font-semibold"
+                  >
+                    <option value="not_started">Not started</option>
+                    <option value="preparing_docs">Preparing docs</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="verified">Verified</option>
+                  </select>
+                  <span className="text-xs text-mm-muted">Verified: {s.lastVerifiedDate}</span>
+                </div>
+              </div>
+              <p className="text-sm">{s.summary}</p>
+              <div className="rounded-xl bg-mm-bg p-3 space-y-1.5">
+                <div className="flex justify-between text-xs font-bold">
+                  <span>Document checklist</span>
+                  <span className={missingCount > 0 ? 'text-amber-900' : 'text-mm-primary'}>
+                    {missingCount > 0 ? `${missingCount} missing` : 'All ready'}
+                  </span>
+                </div>
+                {s.documents.map((doc) => (
+                  <label key={doc} className="flex items-center gap-2 text-xs cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={checked.includes(doc)}
+                      onChange={() => toggleSchemeDoc(s.id, doc)}
+                      className="h-4 w-4 accent-mm-primary"
+                    />
+                    <span className={checked.includes(doc) ? 'line-through text-mm-muted' : ''}>{doc}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-xs text-mm-muted">{s.note}</p>
+              <a
+                href={s.officialUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="tap-target inline-flex items-center gap-1.5 text-sm font-semibold text-mm-primary underline"
+              >
+                Official Portal <ExternalLink className="h-4 w-4" aria-hidden />
+              </a>
+            </article>
+          );
+        })}
       </section>
     </div>
   );
