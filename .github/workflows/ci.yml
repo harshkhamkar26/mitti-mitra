@@ -5,6 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   verify:
@@ -42,6 +50,9 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Enforce initial JS bundle budget (<= 200 KB gzip)
+        run: npm run check:bundle
 
       - name: Production dependency security audit
         run: npm audit --omit=dev --audit-level=high

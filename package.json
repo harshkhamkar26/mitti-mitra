@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "eval:baburao": "node apps/api/scripts/eval-baburao.mjs",
     "audit:prod": "npm audit --omit=dev",
-    "secret-scan": "node scripts/secret-scan.mjs"
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "check:bundle": "node scripts/check-bundle-budget.mjs"
   },
   "devDependencies": {
     "eslint": "^9.9.1",
