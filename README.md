@@ -1,8 +1,9 @@
-# Mitti Mitra — Soil Friend (v2)
+# Mitti Mitra — Soil Friend (v3)
 
-> **Core rule:** Mitti Mitra never shows a number, diagnosis, price, weather reading, or recommendation that it did not actually compute or fetch. Anything unavailable says so in plain language.
+> **Your Farm. Your Data. Your Decisions.**  
+> **Core rule:** Mitti Mitra never shows a number, diagnosis, price, weather reading, satellite score, or recommendation that it did not actually compute or fetch. Unavailable information is clearly labelled.
 
-Mitti Mitra is a farmer-first, offline-capable, voice-friendly Progressive Web App (PWA) for Indian farmers, built as a monorepo with a pure deterministic agronomy engine (`packages/agri-core`), a React 18 + TypeScript PWA (`apps/web`), and a Fastify TypeScript backend (`apps/api`).
+Mitti Mitra v3 upgrades the offline-first PWA into **six interconnected intelligence systems**: Farm (Digital Twin + Action Planner + Recovery/Vault), Environmental (Climate Risk + Open-Meteo + Satellite interface), Agronomic (Soil + Crops + Fertilizer + Pest Triage), Financial & Market (Ledger + Financial Intelligence + Buyer Net Realization vs MSP + Land Converter), AI (Baburao Voice Intelligence 2.0 + local RAG), and Community/Traceability (FPO Workspace + PII-stripped Produce Lots + KVK Directory + Real Impact Metrics).
 
 ## Feature Status Table
 
