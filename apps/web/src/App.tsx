@@ -16,6 +16,7 @@ const PestTriagePage = lazy(() => import('./pages/PestTriagePage').then((m) => (
 const MarketSchemesPage = lazy(() => import('./pages/MarketSchemesPage').then((m) => ({ default: m.MarketSchemesPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const MorePage = lazy(() => import('./pages/MorePage').then((m) => ({ default: m.MorePage })));
+const ConverterPage = lazy(() => import('./pages/ConverterPage').then((m) => ({ default: m.ConverterPage })));
 
 function PageLoader() {
   return <div className="p-6 text-center text-sm text-mm-muted">Loading…</div>;
@@ -61,6 +62,7 @@ export function App() {
               <Route path="/ledger" element={<LedgerPage />} />
               <Route path="/pest" element={<PestTriagePage />} />
               <Route path="/market" element={<MarketSchemesPage />} />
+              <Route path="/converter" element={<ConverterPage />} />
               <Route path="/more" element={<MorePage />} />
               <Route path="/settings" element={<SettingsPage onReset={() => setOnboarded(false)} />} />
               <Route path="*" element={<Navigate to="/" replace />} />

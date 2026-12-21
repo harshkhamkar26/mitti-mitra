@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   SOIL_PARAMETER_KEYS,
+  compareSoilReports,
   estimateSoilFromObservation,
   getSoilParameterMeta,
   rateSoilSample,
@@ -418,26 +419,70 @@ export function SoilPage() {
           )}
 
           {history.length > 1 && (
-            <div className="no-print rounded-2xl border border-mm-border bg-white p-4">
-              <h3 className="font-bold text-mm-ink">{t('soil.history')}</h3>
-              <ul className="mt-2 space-y-2">
-                {history.map((h) => (
-                  <li key={h.id}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveReport(h)}
-                      className={`tap-target w-full rounded-lg border px-3 py-2 text-left text-sm ${
-                        h.id === activeReport.id
-                          ? 'border-mm-primary bg-mm-leaf-soft font-semibold'
-                          : 'border-mm-border bg-white'
-                      }`}
-                    >
-                      {new Date(h.createdAt).toLocaleDateString()} — {h.sourceKind.replace('_', ' ')}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <>
+              {(() => {
+                const prevReport = history.find((h) => h.id !== activeReport.id);
+                if (!prevReport || activeReport.sourceKind === 'estimate' || prevReport.sourceKind === 'estimate') return null;
+                const rows = compareSoilReports(prevReport.sample, activeReport.sample).filter(
+                  (r) => r.previousValue !== null || r.currentValue !== null
+                );
+                if (rows.length === 0) return null;
+                return (
+                  <div className="rounded-2xl border border-mm-border bg-white p-4">
+                    <h3 className="mb-2 font-bold text-mm-primary">
+                      Comparison vs previous report ({new Date(prevReport.createdAt).toLocaleDateString()})
+                    </h3>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-mm-border text-xs text-mm-muted">
+                            <th className="py-1.5 pr-3">Parameter</th>
+                            <th className="py-1.5 pr-3">Previous</th>
+                            <th className="py-1.5 pr-3">Current</th>
+                            <th className="py-1.5">Change</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rows.map((r) => (
+                            <tr key={r.parameter} className="border-b border-stone-100">
+                              <td className="py-1.5 pr-3 font-medium">{r.label}</td>
+                              <td className="py-1.5 pr-3">{r.previousValue ?? '—'}</td>
+                              <td className="py-1.5 pr-3 font-semibold">{r.currentValue ?? '—'}</td>
+                              <td className="py-1.5">
+                                {r.delta !== null
+                                  ? `${r.delta > 0 ? '↑ +' : r.delta < 0 ? '↓ ' : '→ '}${r.delta} ${r.unit}`
+                                  : 'N/A'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              <div className="no-print rounded-2xl border border-mm-border bg-white p-4">
+                <h3 className="font-bold text-mm-ink">{t('soil.history')}</h3>
+                <ul className="mt-2 space-y-2">
+                  {history.map((h) => (
+                    <li key={h.id}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveReport(h)}
+                        className={`tap-target w-full rounded-lg border px-3 py-2 text-left text-sm ${
+                          h.id === activeReport.id
+                            ? 'border-mm-primary bg-mm-leaf-soft font-semibold'
+                            : 'border-mm-border bg-white'
+                        }`}
+                      >
+                        {new Date(h.createdAt).toLocaleDateString()} — {h.sourceKind.replace('_', ' ')}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
           )}
 
           <p className="text-xs text-mm-muted">

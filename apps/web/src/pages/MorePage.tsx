@@ -1,4 +1,4 @@
-import { Bug, CalendarCheck, ChevronRight, Leaf, IndianRupee, Settings, Store } from 'lucide-react';
+import { Bug, CalendarCheck, ChevronRight, Leaf, IndianRupee, Ruler, Settings, Store } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
@@ -10,6 +10,7 @@ export function MorePage() {
     { to: '/ledger', icon: IndianRupee, title: t('more.ledger'), desc: t('more.ledgerDesc') },
     { to: '/pest', icon: Bug, title: t('more.pest'), desc: t('more.pestDesc') },
     { to: '/market', icon: Store, title: t('more.market'), desc: t('more.marketDesc') },
+    { to: '/converter', icon: Ruler, title: 'Land Unit Converter', desc: 'Acre, Guntha, Hectare & state-specific Bigha with cited sources' },
     { to: '/settings', icon: Settings, title: t('more.settings'), desc: t('more.settingsDesc') },
   ];
 

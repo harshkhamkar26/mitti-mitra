@@ -1,6 +1,7 @@
 import { Download, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { parseLedgerEntry, type ParsedLedgerEntry } from '@mitti-mitra/agri-core';
+import { computePerAcreProfit, parseLedgerEntry, type ParsedLedgerEntry } from '@mitti-mitra/agri-core';
+import mspData from '../../../../reference-data/msp.json';
 import { db, type LedgerRecord } from '../lib/db';
 import { MicButton } from '../components/MicButton';
 
@@ -8,9 +9,13 @@ export function LedgerPage() {
   const [rawText, setRawText] = useState('');
   const [draft, setDraft] = useState<ParsedLedgerEntry | null>(null);
   const [entries, setEntries] = useState<LedgerRecord[]>([]);
+  const [acres, setAcres] = useState(2);
+  const [mspCropId, setMspCropId] = useState(mspData.entries[0].cropId);
 
   const load = async () => {
     setEntries(await db.ledger.orderBy('occurredOn').reverse().toArray());
+    const fl = await db.fields.toCollection().first();
+    if (fl?.areaAcres) setAcres(fl.areaAcres);
   };
 
   useEffect(() => {
@@ -63,6 +68,8 @@ export function LedgerPage() {
   const totalExpense = entries.filter((e) => e.type === 'expense').reduce((s, e) => s + e.amountInr, 0);
   const totalIncome = entries.filter((e) => e.type === 'income').reduce((s, e) => s + e.amountInr, 0);
   const net = totalIncome - totalExpense;
+  const selectedMsp = mspData.entries.find((m) => m.cropId === mspCropId) ?? mspData.entries[0];
+  const profit = computePerAcreProfit(entries, acres, selectedMsp.mspPerQuintalInr);
 
   return (
     <div className="space-y-5">
@@ -97,6 +104,43 @@ export function LedgerPage() {
           </div>
         </div>
       </div>
+
+      {/* Per-acre profit & MSP break-even */}
+      <section className="rounded-2xl border border-mm-border bg-mm-leaf-soft/50 p-4 space-y-2 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold text-mm-primary">Per-Acre Profit &amp; Break-Even ({acres} acre)</h2>
+          <select
+            aria-label="MSP crop for break-even calculation"
+            value={mspCropId}
+            onChange={(e) => setMspCropId(e.target.value)}
+            className="tap-target rounded-lg border border-mm-border bg-white px-2.5 py-1 text-xs font-semibold"
+          >
+            {mspData.entries.map((m) => (
+              <option key={`${m.cropId}-${m.season}`} value={m.cropId}>
+                {m.name} (MSP ₹{m.mspPerQuintalInr}/qtl)
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg bg-white p-2.5">
+            <span className="text-mm-muted block">Expense / acre</span>
+            <strong className="text-sm">₹{profit.expensePerAcreInr.toLocaleString('en-IN')}</strong>
+          </div>
+          <div className="rounded-lg bg-white p-2.5">
+            <span className="text-mm-muted block">Net profit / acre</span>
+            <strong className={`text-sm ${profit.netProfitPerAcreInr >= 0 ? 'text-mm-primary' : 'text-red-700'}`}>
+              ₹{profit.netProfitPerAcreInr.toLocaleString('en-IN')}
+            </strong>
+          </div>
+          <div className="rounded-lg bg-white p-2.5 col-span-2 sm:col-span-1">
+            <span className="text-mm-muted block">Break-even yield @ MSP</span>
+            <strong className="text-sm">
+              {profit.breakEvenQuintalsPerAcre ?? 0} qtl/acre
+            </strong>
+          </div>
+        </div>
+      </section>
 
       {/* Voice / text entry */}
       <section className="space-y-3 rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
