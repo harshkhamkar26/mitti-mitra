@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "dataset": "kvk-directory",
+  "retrievedDate": "2026-12-21",
+  "reviewStatus": "needs_agronomist_review",
+  "note": "Official public agriculture portals and helpline references. Local district phone numbers are intentionally omitted unless verified from official KVK listings.",
+  "entries": [
+    {
+      "id": "kcc-india",
+      "name": "Kisan Call Centre (All India Toll-Free)",
+      "state": "ALL",
+      "type": "helpline",
+      "contact": "1800-180-1551 (or short code 1551)",
+      "url": "https://tnau.ac.in",
+      "services": "Free telephone advisory in regional Indian languages for crop, soil, pest, and scheme questions."
+    },
+    {
+      "id": "icar-kvk-portal",
+      "name": "ICAR Krishi Vigyan Kendra (KVK) Portal",
+      "state": "ALL",
+      "type": "portal",
+      "contact": "Search by state and district on portal",
+      "url": "https://kvk.icar.gov.in",
+      "services": "Official district-level KVK locator, soil testing labs, demonstrations, and training."
+    },
+    {
+      "id": "mpkv-rahuri",
+      "name": "Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri",
+      "state": "Maharashtra",
+      "type": "university",
+      "contact": "Western Maharashtra jurisdiction",
+      "url": "https://mpkv.ac.in",
+      "services": "State agricultural university package of practices, seed info, and extension advisories."
+    },
+    {
+      "id": "pdkv-akola",
+      "name": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth (PDKV), Akola",
+      "state": "Maharashtra",
+      "type": "university",
+      "contact": "Vidarbha jurisdiction",
+      "url": "https://pdkv.ac.in",
+      "services": "Research-backed crop, cotton, soybean, and dryland farming advisories."
+    },
+    {
+      "id": "mahaagri-dept",
+      "name": "Maharashtra Agriculture Department (MahaAgri)",
+      "state": "Maharashtra",
+      "type": "department",
+      "contact": "Official state department portal",
+      "url": "https://mahaagri.gov.in",
+      "services": "State crop advisories, notifications, weather links, and official circulars."
+    },
+    {
+      "id": "krishi-dss",
+      "name": "Krishi DSS (Dept. of Agriculture & Farmers Welfare)",
+      "state": "ALL",
+      "type": "portal",
+      "contact": "Official national portal",
+      "url": "https://krishidss.da.gov.in",
+      "services": "Geospatial decision-support portal for agriculture (API access requires separate authorization)."
+    },
+    {
+      "id": "winds-pmfby",
+      "name": "WINDS (Weather Information Network & Data System)",
+      "state": "ALL",
+      "type": "portal",
+      "contact": "Official PMFBY weather portal",
+      "url": "https://pmfby.gov.in/winds/",
+      "services": "Hyperlocal weather network initiative under DA&FW (direct API integration requires official access)."
+    }
+  ]
+}

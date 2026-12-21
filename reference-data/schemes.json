@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "dataset": "schemes",
-  "retrievedDate": "2026-12-20",
+  "retrievedDate": "2026-12-21",
   "reviewStatus": "needs_agronomist_review",
   "helpline": {
     "name": "Kisan Call Centre (KCC)",
@@ -17,11 +17,12 @@
       "states": ["ALL"],
       "crops": ["ALL"],
       "maxAcres": null,
-      "summary": "Income support scheme for eligible landholding farmer families in India, transferred directly to Aadhaar-seeded bank accounts.",
+      "summary": "Direct income support scheme for eligible landholding farmer families in India, transferred to Aadhaar-seeded bank accounts.",
       "documents": ["Aadhaar card", "Landholding record (7/12 / Satbara / Khatauni)", "Bank passbook (Aadhaar-seeded)", "Active mobile number"],
+      "workflow": ["Verify Aadhaar-bank seeding", "Complete eKYC on pmkisan.gov.in or CSC", "Submit land record verification via state portal/patwari"],
       "officialUrl": "https://pmkisan.gov.in",
       "lastVerifiedDate": "2026-12-20",
-      "note": "Check current eligibility rules, eKYC status, and installment dates directly on pmkisan.gov.in."
+      "note": "Preliminary guidance only — not government approval. Verify current eligibility and eKYC status directly on pmkisan.gov.in."
     },
     {
       "id": "pmfby",
@@ -31,9 +32,10 @@
       "maxAcres": null,
       "summary": "Government crop insurance scheme covering notified crops against natural calamities, pests, and diseases as per district notification.",
       "documents": ["Aadhaar card", "Land record / tenancy agreement", "Sowing certificate or bank loan record", "Bank passbook"],
+      "workflow": ["Confirm crop is notified for your district & season", "Apply before cut-off date via pmfby.gov.in, bank, or CSC", "Keep premium receipt & report crop loss promptly"],
       "officialUrl": "https://pmfby.gov.in",
       "lastVerifiedDate": "2026-12-20",
-      "note": "Cut-off dates and notified crops vary by district and season. Verify on pmfby.gov.in or at your local bank / CSC."
+      "note": "Cut-off dates and notified crops vary by district and season. Preliminary guidance only; verify on pmfby.gov.in."
     },
     {
       "id": "soil-health-card",
@@ -43,9 +45,36 @@
       "maxAcres": null,
       "summary": "Free or subsidized soil testing through government labs and Krishi Vigyan Kendras (KVK) covering 12 soil parameters.",
       "documents": ["Aadhaar / basic farmer details", "Field location / survey number"],
+      "workflow": ["Collect 8–10 zig-zag sub-samples (15 cm deep)", "Shade-dry ~500 g and label with plot info", "Submit at nearest Soil Testing Lab or KVK"],
       "officialUrl": "https://soilhealth.dac.gov.in",
       "lastVerifiedDate": "2026-12-20",
       "note": "Contact your nearest Krishi Vigyan Kendra (KVK) or district agriculture office for sample collection camps."
+    },
+    {
+      "id": "kcc-credit",
+      "name": "Kisan Credit Card (KCC)",
+      "states": ["ALL"],
+      "crops": ["ALL"],
+      "maxAcres": null,
+      "summary": "Institutional short-term crop credit facility for eligible farmers to meet cultivation and allied input expenses through participating banks.",
+      "documents": ["Identity proof (Aadhaar / Voter ID)", "Address proof", "Landholding record (7/12 / Khatauni)", "Cropping pattern declaration", "Passport-size photographs"],
+      "workflow": ["Collect application form from participating bank or CSC", "Attach land and identity documents", "Submit to bank branch for credit appraisal"],
+      "officialUrl": "https://pmkisan.gov.in",
+      "lastVerifiedDate": "2026-12-21",
+      "note": "Interest subvention, credit limits, and terms are set by banks/RBI/GoI. Verify current terms directly with your bank branch."
+    },
+    {
+      "id": "mahadbt-agri",
+      "name": "MahaDBT Agriculture Schemes (Maharashtra)",
+      "states": ["Maharashtra"],
+      "crops": ["ALL"],
+      "maxAcres": null,
+      "summary": "Maharashtra state portal aggregating eligible farmer subsidies for micro-irrigation, farm mechanization, seeds, and horticulture.",
+      "documents": ["Aadhaar card", "7/12 (Satbara) and 8-A extract", "Bank passbook (Aadhaar-linked)", "Caste certificate (if applicable)"],
+      "workflow": ["Register with Aadhaar/Farmer ID on mahadbt.maharashtra.gov.in", "Link 7/12 & 8-A details", "Apply for relevant district component and upload invoices after approval"],
+      "officialUrl": "https://mahadbt.maharashtra.gov.in",
+      "lastVerifiedDate": "2026-12-21",
+      "note": "Component eligibility, lottery selection, and subsidy caps vary by scheme year. Always verify on mahadbt.maharashtra.gov.in."
     }
   ]
 }
