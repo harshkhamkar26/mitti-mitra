@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { buildPublicTraceabilityView, type PublicTraceabilityView } from '@mitti-mitra/agri-core';
 import { db } from '../lib/db';
+import { QrCodeImg } from '../components/QrCodeImg';
 
 export function PublicLotPage() {
   const { lotCode } = useParams();
@@ -38,7 +39,14 @@ export function PublicLotPage() {
           <ShieldCheck className="h-6 w-6" aria-hidden />
           <span>Public-Safe Produce Provenance</span>
         </div>
-        <h1 className="text-2xl font-bold text-mm-ink">{lot.lotCode}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-2xl font-bold text-mm-ink">{lot.lotCode}</h1>
+          <QrCodeImg
+            value={window.location.href}
+            size={104}
+            alt={`Scannable QR code for lot ${lot.lotCode}`}
+          />
+        </div>
         <dl className="grid grid-cols-2 gap-2 text-sm">
           <div><dt className="text-xs text-mm-muted">Crop</dt><dd className="font-semibold">{lot.cropName} ({lot.variety})</dd></div>
           <div><dt className="text-xs text-mm-muted">Quantity</dt><dd className="font-semibold">{lot.quantityQtl} quintals</dd></div>

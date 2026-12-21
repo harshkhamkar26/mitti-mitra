@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { buildPublicTraceabilityView, generateLotCode } from '@mitti-mitra/agri-core';
 import { db, type FarmRecord, type ProduceLotRecord } from '../lib/db';
+import { QrCodeImg } from '../components/QrCodeImg';
 
 export function TraceabilityPage() {
   const [lots, setLots] = useState<ProduceLotRecord[]>([]);
@@ -105,13 +106,20 @@ export function TraceabilityPage() {
                 <p>{pub.cropName} ({pub.variety}) · {pub.quantityQtl} qtl · {pub.regionLabel}</p>
                 <p className="text-xs text-mm-muted">Harvest: {pub.harvestDate} · PII stripped</p>
               </div>
-              <Link
-                to={`/lot/${encodeURIComponent(pub.lotCode)}`}
-                className="tap-target inline-flex items-center gap-1.5 rounded-xl border border-mm-primary px-3 py-2 text-xs font-bold text-mm-primary hover:bg-mm-leaf-soft"
-              >
-                <QrCode className="h-4 w-4" aria-hidden />
-                Open Public View
-              </Link>
+              <div className="flex items-center gap-3">
+                <QrCodeImg
+                  value={`${window.location.origin}/lot/${encodeURIComponent(pub.lotCode)}`}
+                  size={84}
+                  alt={`QR code for produce lot ${pub.lotCode}`}
+                />
+                <Link
+                  to={`/lot/${encodeURIComponent(pub.lotCode)}`}
+                  className="tap-target inline-flex items-center gap-1.5 rounded-xl border border-mm-primary px-3 py-2 text-xs font-bold text-mm-primary hover:bg-mm-leaf-soft"
+                >
+                  <QrCode className="h-4 w-4" aria-hidden />
+                  Open Public View
+                </Link>
+              </div>
             </article>
           );
         })}
