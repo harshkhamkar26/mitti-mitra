@@ -12,13 +12,13 @@
   "dependencies": {
     "@mitti-mitra/agri-core": "*",
     "dexie": "^4.0.10",
-    "i18next": "^23.16.8",
+    "i18next": "^27.2.16",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-i18next": "^15.1.1",
-    "react-router-dom": "^6.28.0",
-    "zod": "^3.23.8"
+    "react-i18next": "^18.0.4",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
