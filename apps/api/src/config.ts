@@ -46,7 +46,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     port: Number(env.PORT ?? 4000),
     host: env.HOST ?? '127.0.0.1',
     corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173',
-    uploadDir: path.resolve(env.UPLOAD_DIR ?? './storage/uploads'),
+    uploadDir: path.resolve(env.UPLOAD_DIR ?? (env.VERCEL ? '/tmp/mitti-uploads' : './storage/uploads')),
     maxUploadBytes: Number(env.MAX_UPLOAD_BYTES ?? 8 * 1024 * 1024),
     mockProviders: !isProduction && requestedMock,
     jwtAccessSecret: env.JWT_ACCESS_SECRET ?? 'dev-only-access-secret-not-for-production',

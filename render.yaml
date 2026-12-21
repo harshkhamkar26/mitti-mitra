@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: mitti-mitra-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MOCK_PROVIDERS
+        value: "false"
+      - key: CORS_ORIGIN
+        value: https://mitti-mitra-gamma.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mitti-mitra-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: OTP_PEPPER
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATA_GOV_API_KEY
+        sync: false
+      - key: BHASHINI_USER_ID
+        sync: false
+      - key: BHASHINI_API_KEY
+        sync: false
+      - key: SENTINEL_CLIENT_ID
+        sync: false
+      - key: SMS_PROVIDER
+        value: none
+      - key: SMS_API_KEY
+        sync: false
+
+databases:
+  - name: mitti-mitra-db
+    plan: free
+    postgresMajorVersion: "16"
