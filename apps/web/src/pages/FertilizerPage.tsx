@@ -1,5 +1,6 @@
-import { CalendarPlus, CheckSquare, Leaf } from 'lucide-react';
+import { CalendarPlus, CheckSquare, Leaf, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ALL_CROPS,
   computeFertilizerPlan,
@@ -9,7 +10,11 @@ import {
 import { db, type TaskRecord } from '../lib/db';
 
 export function FertilizerPage() {
-  const [cropId, setCropId] = useState('wheat');
+  const [searchParams] = useSearchParams();
+  const initialCrop = searchParams.get('crop') ?? 'wheat';
+  const [cropId, setCropId] = useState(
+    ALL_CROPS.some((c) => c.id === initialCrop) ? initialCrop : 'wheat'
+  );
   const [region, setRegion] = useState('Maharashtra');
   const [condition, setCondition] = useState<'irrigated' | 'rainfed' | 'general'>('irrigated');
   const [acres, setAcres] = useState(2);
@@ -17,6 +22,24 @@ export function FertilizerPage() {
   const [soilSample, setSoilSample] = useState<SoilSampleInput | undefined>();
   const [tasks, setTasks] = useState<TaskRecord[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [customTitle, setCustomTitle] = useState('');
+  const [customDate, setCustomDate] = useState(new Date().toISOString().slice(0, 10));
+
+  const addCustomTask = async () => {
+    const title = customTitle.trim();
+    if (!title) return;
+    await db.tasks.put({
+      id: `custom_${Date.now()}`,
+      title,
+      dueDate: customDate,
+      category: 'custom',
+      done: false,
+      source: 'Added by farmer',
+    });
+    setCustomTitle('');
+    setNotice('Added custom task to your offline list.');
+    await loadTasks();
+  };
 
   const loadTasks = async () => {
     setTasks(await db.tasks.orderBy('dueDate').toArray());
@@ -184,6 +207,33 @@ export function FertilizerPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Quick Custom Task */}
+      <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm space-y-2">
+        <h2 className="font-bold text-mm-ink">Add a custom task / reminder</h2>
+        <div className="flex flex-wrap gap-2">
+          <input
+            value={customTitle}
+            onChange={(e) => setCustomTitle(e.target.value)}
+            placeholder="e.g. Check drip lines in North plot"
+            className="tap-target flex-1 min-w-[200px] rounded-lg border border-mm-border px-3 py-2 text-sm"
+          />
+          <input
+            type="date"
+            value={customDate}
+            onChange={(e) => setCustomDate(e.target.value)}
+            className="tap-target rounded-lg border border-mm-border px-3 py-2 text-sm"
+          />
+          <button
+            type="button"
+            onClick={addCustomTask}
+            className="tap-target inline-flex items-center gap-1 rounded-xl bg-mm-primary px-4 py-2 text-sm font-semibold text-white"
+          >
+            <Plus className="h-4 w-4" aria-hidden />
+            Add
+          </button>
+        </div>
       </section>
 
       {/* Saved Offline Tasks */}

@@ -75,7 +75,7 @@ export function SoilPage() {
       );
     } else {
       setOcrNotice(
-        `Offline or API unavailable (${res.error}). File preview stays on your phone — enter numbers manually below to confirm and save.`
+        'File preview loaded safely on your phone. Automatic photo reading requires the backend OCR adapter — enter the numbers from your report below to rate and save.'
       );
     }
   };

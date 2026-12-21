@@ -1,5 +1,6 @@
-import { AlertTriangle, CheckCircle2, HelpCircle } from 'lucide-react';
+import { AlertTriangle, CalendarPlus, CheckCircle2, HelpCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   recommendCrops,
   type CropSeason,
@@ -123,10 +124,19 @@ export function CropsPage() {
               ))}
             </div>
 
-            <p className="mt-2 text-xs text-mm-muted">
-              Cost/acre: <strong>Not available</strong> ({crop.costNote}) · Main risks: {crop.mainRisks.join(', ')} ·{' '}
-              <a href={crop.sourceUrl} target="_blank" rel="noreferrer" className="underline text-mm-primary">Source</a>
-            </p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-mm-muted">
+                Cost/acre: <strong>Not available</strong> ({crop.costNote}) · Main risks: {crop.mainRisks.join(', ')} ·{' '}
+                <a href={crop.sourceUrl} target="_blank" rel="noreferrer" className="underline text-mm-primary">Source</a>
+              </p>
+              <Link
+                to={`/fertilizer?crop=${encodeURIComponent(crop.id)}`}
+                className="tap-target inline-flex items-center gap-1.5 rounded-lg border border-mm-primary px-3 py-1.5 text-xs font-semibold text-mm-primary hover:bg-mm-leaf-soft"
+              >
+                <CalendarPlus className="h-3.5 w-3.5" aria-hidden />
+                Plan Fertilizer &amp; Calendar
+              </Link>
+            </div>
           </article>
         ))}
       </div>

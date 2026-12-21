@@ -13,7 +13,7 @@ const SYMPTOMS = [
 ];
 
 export function PestTriagePage() {
-  const [photos, setPhotos] = useState<Array<{ label: string; name: string }>>([
+  const [photos, setPhotos] = useState<Array<{ label: string; name: string; preview?: string }>>([
     { label: '1. Close-up of affected leaf', name: '' },
     { label: '2. Whole plant view', name: '' },
     { label: '3. Field overview', name: '' },
@@ -87,7 +87,11 @@ export function PestTriagePage() {
               key={slot.label}
               className="tap-target flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-mm-border bg-mm-bg p-4 text-center text-sm"
             >
-              <Camera className="h-6 w-6 text-mm-primary" aria-hidden />
+              {slot.preview ? (
+                <img src={slot.preview} alt={slot.label} className="h-24 w-full rounded-lg object-cover" />
+              ) : (
+                <Camera className="h-6 w-6 text-mm-primary" aria-hidden />
+              )}
               <span className="font-semibold">{slot.label}</span>
               <span className="text-xs text-mm-muted">{slot.name || 'Tap to add'}</span>
               <input
@@ -98,8 +102,9 @@ export function PestTriagePage() {
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) {
+                    const preview = URL.createObjectURL(file);
                     setPhotos((prev) =>
-                      prev.map((p, i) => (i === idx ? { ...p, name: file.name } : p))
+                      prev.map((p, i) => (i === idx ? { ...p, name: file.name, preview } : p))
                     );
                   }
                 }}

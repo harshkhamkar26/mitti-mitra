@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { db } from './lib/db';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -48,22 +49,24 @@ export function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/soil" element={<SoilPage />} />
-            <Route path="/weather" element={<WeatherPage />} />
-            <Route path="/baburao" element={<BaburaoPage />} />
-            <Route path="/crops" element={<CropsPage />} />
-            <Route path="/fertilizer" element={<FertilizerPage />} />
-            <Route path="/ledger" element={<LedgerPage />} />
-            <Route path="/pest" element={<PestTriagePage />} />
-            <Route path="/market" element={<MarketSchemesPage />} />
-            <Route path="/more" element={<MorePage />} />
-            <Route path="/settings" element={<SettingsPage onReset={() => setOnboarded(false)} />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/soil" element={<SoilPage />} />
+              <Route path="/weather" element={<WeatherPage />} />
+              <Route path="/baburao" element={<BaburaoPage />} />
+              <Route path="/crops" element={<CropsPage />} />
+              <Route path="/fertilizer" element={<FertilizerPage />} />
+              <Route path="/ledger" element={<LedgerPage />} />
+              <Route path="/pest" element={<PestTriagePage />} />
+              <Route path="/market" element={<MarketSchemesPage />} />
+              <Route path="/more" element={<MorePage />} />
+              <Route path="/settings" element={<SettingsPage onReset={() => setOnboarded(false)} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </Layout>
     </BrowserRouter>
   );

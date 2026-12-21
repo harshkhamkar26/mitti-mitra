@@ -8,6 +8,7 @@ import {
 } from '@mitti-mitra/agri-core';
 import { db, type FarmRecord, type FieldRecord, type WeatherCacheRecord } from '../lib/db';
 import { fetchOpenMeteoLive, formatRelativeAge } from '../lib/api';
+import { DISTRICT_PRESETS } from '../lib/locations';
 import { SpeakerButton } from '../components/SpeakerButton';
 
 export function WeatherPage() {
@@ -18,6 +19,28 @@ export function WeatherPage() {
   const [dayAfterSowing, setDayAfterSowing] = useState(35);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedLocKey, setSelectedLocKey] = useState<string>('saved');
+
+  const fetchForCoords = async (lat: number, lon: number) => {
+    setLoading(true);
+    setError(null);
+    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+    const live = await fetchOpenMeteoLive(lat, lon);
+    setLoading(false);
+    if (!live.ok) {
+      setError(`${live.error} Showing last saved data (if available).`);
+      return;
+    }
+    const rec: WeatherCacheRecord = {
+      id: key,
+      fetchedAt: live.fetchedAt,
+      source: live.source,
+      current: live.current,
+      daily: live.daily,
+    };
+    await db.weatherCache.put(rec);
+    setWeather(rec);
+  };
 
   const loadLocal = async () => {
     const f = await db.farms.toCollection().first();
@@ -92,19 +115,47 @@ export function WeatherPage() {
         <div>
           <h1 className="text-2xl font-bold text-mm-water-dark">Weather &amp; Irrigation</h1>
           <p className="text-sm text-mm-muted">
-            {farm ? `${farm.district}, ${farm.state}` : 'Pune, Maharashtra (default)'}
+            {selectedLocKey === 'saved'
+              ? farm
+                ? `${farm.district}, ${farm.state}`
+                : 'Pune, Maharashtra (default)'
+              : selectedLocKey}
             {weather ? ` · Updated ${formatRelativeAge(weather.fetchedAt)}` : ''}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={refresh}
-          disabled={loading}
-          className="tap-target inline-flex items-center gap-2 rounded-xl bg-mm-primary px-4 py-2 text-sm font-semibold text-white"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden />
-          {loading ? 'Updating…' : 'Refresh'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Choose district for live weather"
+            value={selectedLocKey}
+            onChange={(e) => {
+              const val = e.target.value;
+              setSelectedLocKey(val);
+              if (val === 'saved') {
+                fetchForCoords(farm?.latitude ?? 18.52, farm?.longitude ?? 73.86);
+              } else {
+                const preset = DISTRICT_PRESETS.find((d) => `${d.district}, ${d.state}` === val);
+                if (preset) fetchForCoords(preset.lat, preset.lon);
+              }
+            }}
+            className="tap-target rounded-xl border border-mm-border bg-white px-3 py-2 text-sm"
+          >
+            <option value="saved">My Farm ({farm?.district ?? 'Pune'})</option>
+            {DISTRICT_PRESETS.map((d) => (
+              <option key={`${d.state}-${d.district}`} value={`${d.district}, ${d.state}`}>
+                {d.district}, {d.state}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={refresh}
+            disabled={loading}
+            className="tap-target inline-flex items-center gap-2 rounded-xl bg-mm-primary px-4 py-2 text-sm font-semibold text-white"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden />
+            {loading ? 'Updating…' : 'Refresh'}
+          </button>
+        </div>
       </div>
 
       {error && (

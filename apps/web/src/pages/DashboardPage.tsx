@@ -1,11 +1,11 @@
-import { Bug, CalendarCheck, CloudSun, MessageCircle, Sprout, TrendingUp } from 'lucide-react';
+import { Bug, CalendarCheck, CloudSun, MessageCircle, Settings2, Sprout, TrendingUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { rateSoilSample } from '@mitti-mitra/agri-core';
 import mspData from '../../../../reference-data/msp.json';
 import { db, type FarmRecord, type FieldRecord, type SoilReportRecord, type TaskRecord, type WeatherCacheRecord } from '../lib/db';
-import { formatRelativeAge } from '../lib/api';
+import { fetchOpenMeteoLive, formatRelativeAge } from '../lib/api';
 import { BaburaoAvatar } from '../components/BaburaoAvatar';
 import { SpeakerButton } from '../components/SpeakerButton';
 
@@ -15,28 +15,70 @@ export function DashboardPage() {
   const [field, setField] = useState<FieldRecord | null>(null);
   const [soil, setSoil] = useState<SoilReportRecord | null>(null);
   const [weather, setWeather] = useState<WeatherCacheRecord | null>(null);
+  const [weatherLoading, setWeatherLoading] = useState(false);
   const [tasks, setTasks] = useState<TaskRecord[]>([]);
+
+  const loadTasks = async () => {
+    const all = await db.tasks.toArray();
+    const pending = all
+      .filter((x) => !x.done)
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+      .slice(0, 4);
+    setTasks(pending);
+  };
 
   useEffect(() => {
     (async () => {
       const f = await db.farms.toCollection().first();
       const fl = await db.fields.toCollection().first();
-      const sr = await db.soilReports.orderBy('createdAt').last();
-      const wc = await db.weatherCache.toCollection().first();
-      const tks = await db.tasks.where('done').equals(0).sortBy('dueDate').catch(() => db.tasks.toArray());
+      const sr = await db.soilReports.orderBy('createdAt').last().catch(() => undefined);
       setFarm(f ?? null);
       setField(fl ?? null);
       setSoil(sr ?? null);
-      setWeather(wc ?? null);
-      setTasks(tks.filter((x) => !x.done).slice(0, 4));
+      await loadTasks();
+
+      const lat = f?.latitude ?? 18.52;
+      const lon = f?.longitude ?? 73.86;
+      const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+      const cached = await db.weatherCache.get(key);
+      if (cached) {
+        setWeather(cached);
+      }
+
+      // Auto-fetch live Open-Meteo forecast if online and cache is missing or >30m old
+      const isStale = !cached || Date.now() - new Date(cached.fetchedAt).getTime() > 30 * 60 * 1000;
+      if (navigator.onLine && isStale) {
+        setWeatherLoading(true);
+        const live = await fetchOpenMeteoLive(lat, lon);
+        setWeatherLoading(false);
+        if (live.ok) {
+          const rec: WeatherCacheRecord = {
+            id: key,
+            fetchedAt: live.fetchedAt,
+            source: live.source,
+            current: live.current,
+            daily: live.daily,
+          };
+          await db.weatherCache.put(rec);
+          setWeather(rec);
+        }
+      }
     })();
   }, []);
 
+  const toggleTaskDone = async (tk: TaskRecord) => {
+    await db.tasks.update(tk.id, { done: true });
+    await loadTasks();
+  };
+
   const soilRating = soil ? rateSoilSample(soil.sample) : null;
+  const locationText = farm?.district
+    ? `${farm.village ? `${farm.village}, ` : ''}${farm.district}, ${farm.state}`
+    : t('tagline');
   const greetingText = farm
-    ? `${t('home.greeting')}! ${farm.name} (${farm.district}, ${farm.state}). ${
+    ? `${t('home.greeting')}! ${farm.name} (${locationText}). ${
         weather?.current
-          ? `Temperature ${weather.current.tempC}°C.`
+          ? `Temperature ${weather.current.tempC}°C, rain chance ${weather.daily[0]?.precipProbPct ?? 0}%.`
           : 'Open Weather to fetch the latest forecast.'
       }`
     : `${t('home.greeting')}! Welcome to Mitti Mitra.`;
@@ -52,11 +94,18 @@ export function DashboardPage() {
               {t('home.greeting')}{farm ? `, ${farm.name}` : ''}
             </h1>
             <p className="text-sm text-mm-muted">
-              {farm ? `${farm.village ? `${farm.village}, ` : ''}${farm.district}, ${farm.state}` : t('tagline')}
+              {locationText}
               {field ? ` · ${field.areaAcres} acre` : ''}
             </p>
-            <div className="mt-2">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <SpeakerButton text={greetingText} />
+              <Link
+                to="/settings"
+                className="tap-target inline-flex items-center gap-1 rounded-full border border-mm-border bg-mm-bg px-3 py-1.5 text-xs font-semibold text-mm-soil hover:bg-stone-100"
+              >
+                <Settings2 className="h-3.5 w-3.5" aria-hidden />
+                Edit Farm
+              </Link>
             </div>
           </div>
         </div>
@@ -83,7 +132,7 @@ export function DashboardPage() {
       </section>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {/* Weather card */}
+        {/* Weather card (auto-fetched live from Open-Meteo) */}
         <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-bold text-mm-water-dark">
@@ -102,6 +151,8 @@ export function DashboardPage() {
                 Source: {weather.source} · Updated {formatRelativeAge(weather.fetchedAt)}
               </p>
             </div>
+          ) : weatherLoading ? (
+            <p className="mt-3 text-sm text-mm-muted">Fetching live Open-Meteo forecast…</p>
           ) : (
             <p className="mt-3 text-sm text-mm-muted">{t('home.noWeather')}</p>
           )}
@@ -127,7 +178,12 @@ export function DashboardPage() {
               <p className="text-xs text-mm-muted">Review status: {soilRating.reviewStatus}</p>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-mm-muted">{t('home.noSoil')}</p>
+            <div className="mt-3 space-y-2 text-sm text-mm-muted">
+              <p>{t('home.noSoil')}</p>
+              <Link to="/soil" className="inline-block font-semibold text-mm-primary underline">
+                Start soil check →
+              </Link>
+            </div>
           )}
         </section>
 
@@ -143,14 +199,25 @@ export function DashboardPage() {
           {tasks.length > 0 ? (
             <ul className="mt-3 space-y-2 text-sm">
               {tasks.map((tk) => (
-                <li key={tk.id} className="flex items-start justify-between gap-2 rounded-lg bg-mm-bg px-3 py-2">
-                  <span>{tk.title}</span>
+                <li key={tk.id} className="flex items-start gap-2 rounded-lg bg-mm-bg px-3 py-2">
+                  <input
+                    type="checkbox"
+                    aria-label={`Mark ${tk.title} done`}
+                    onChange={() => toggleTaskDone(tk)}
+                    className="mt-1 h-4 w-4 accent-mm-primary shrink-0"
+                  />
+                  <span className="flex-1">{tk.title}</span>
                   <span className="shrink-0 text-xs font-semibold text-mm-soil">{tk.dueDate}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-mm-muted">{t('home.noTasks')}</p>
+            <div className="mt-3 space-y-2 text-sm text-mm-muted">
+              <p>{t('home.noTasks')}</p>
+              <Link to="/fertilizer" className="inline-block font-semibold text-mm-primary underline">
+                Open Fertilizer &amp; Calendar →
+              </Link>
+            </div>
           )}
         </section>
 

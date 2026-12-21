@@ -1,4 +1,4 @@
-import { ExternalLink, RefreshCw } from 'lucide-react';
+import { Calculator, ExternalLink, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import mspData from '../../../../reference-data/msp.json';
 import schemesData from '../../../../reference-data/schemes.json';
@@ -21,6 +21,11 @@ export function MarketSchemesPage() {
   const [records, setRecords] = useState<MandiRow[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // Interactive MSP comparison calculator (pure client-side math — zero fake prices)
+  const [cmpCropId, setCmpCropId] = useState(mspData.entries[0].cropId);
+  const [offeredPrice, setOfferedPrice] = useState('');
+  const [quantityQtl, setQuantityQtl] = useState('10');
+
   const fetchMandi = async () => {
     setLoading(true);
     setMandiMsg(null);
@@ -29,7 +34,9 @@ export function MarketSchemesPage() {
     }>(`/api/mandi?commodity=${encodeURIComponent(commodity)}`);
     setLoading(false);
     if (!res.ok) {
-      setMandiMsg('Live mandi service unreachable (API offline). Official PIB MSP reference table is shown below.');
+      setMandiMsg(
+        'Live Agmarknet auction prices need the backend API with DATA_GOV_API_KEY. Verified official PIB MSP rates and the MSP comparison calculator work live below.'
+      );
       setRecords([]);
       return;
     }
@@ -48,9 +55,57 @@ export function MarketSchemesPage() {
     fetchMandi();
   }, []);
 
+  const selectedMsp = mspData.entries.find((m) => m.cropId === cmpCropId) ?? mspData.entries[0];
+  const offeredNum = Number(offeredPrice);
+  const qtyNum = Number(quantityQtl);
+  const hasComparison = offeredPrice.trim() !== '' && Number.isFinite(offeredNum) && offeredNum > 0;
+  const diffPerQtl = hasComparison ? offeredNum - selectedMsp.mspPerQuintalInr : 0;
+  const totalDiff = hasComparison && Number.isFinite(qtyNum) && qtyNum > 0 ? diffPerQtl * qtyNum : 0;
+
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold text-mm-primary">Market Prices &amp; Schemes</h1>
+
+      {/* Interactive Offer vs Official MSP Calculator */}
+      <section className="rounded-2xl border border-mm-leaf/50 bg-mm-leaf-soft/50 p-4 shadow-sm space-y-3">
+        <h2 className="flex items-center gap-2 font-bold text-mm-primary">
+          <Calculator className="h-5 w-5" aria-hidden />
+          Compare Buyer Offer vs Official MSP
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label className="block text-sm font-semibold">
+            Crop
+            <select value={cmpCropId} onChange={(e) => setCmpCropId(e.target.value)} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2">
+              {mspData.entries.map((m) => (
+                <option key={`${m.cropId}-${m.season}`} value={m.cropId}>
+                  {m.name} (MSP ₹{m.mspPerQuintalInr})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold">
+            Price offered (₹/quintal)
+            <input type="number" min="0" value={offeredPrice} onChange={(e) => setOfferedPrice(e.target.value)} placeholder={`e.g. ${selectedMsp.mspPerQuintalInr}`} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
+          </label>
+          <label className="block text-sm font-semibold">
+            Quantity (quintals)
+            <input type="number" min="0" step="0.5" value={quantityQtl} onChange={(e) => setQuantityQtl(e.target.value)} className="tap-target mt-1 w-full rounded-lg border border-mm-border bg-white px-3 py-2" />
+          </label>
+        </div>
+        {hasComparison && (
+          <div className="rounded-xl bg-white p-3 text-sm font-semibold">
+            {diffPerQtl >= 0 ? (
+              <span className="text-mm-primary">
+                ₹{offeredNum}/qtl is ₹{Math.abs(diffPerQtl).toFixed(0)}/qtl ABOVE official MSP (₹{selectedMsp.mspPerQuintalInr}/qtl). Total extra: +₹{Math.abs(totalDiff).toLocaleString('en-IN')}.
+              </span>
+            ) : (
+              <span className="text-amber-900">
+                ₹{offeredNum}/qtl is ₹{Math.abs(diffPerQtl).toFixed(0)}/qtl BELOW official MSP (₹{selectedMsp.mspPerQuintalInr}/qtl). Total shortfall: −₹{Math.abs(totalDiff).toLocaleString('en-IN')}.
+              </span>
+            )}
+          </div>
+        )}
+      </section>
 
       {/* Live Mandi Prices */}
       <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm space-y-3">
