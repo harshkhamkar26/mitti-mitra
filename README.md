@@ -65,8 +65,15 @@ npm run audit:prod
 
 The original zip audit flagged a hardcoded Gemini API key inside `1.html`. That file is **not present** in this repository and secret scans pass (`0` findings). The owner **must still revoke and rotate that key** in Google AI Studio / Cloud Console immediately.
 
+## Live Demo
+- **Public Production PWA (Vercel):** https://mitti-mitra-gamma.vercel.app
+
 ## Documentation
 
+- [docs/FULL_DOCUMENTATION.md](docs/FULL_DOCUMENTATION.md) *(complete master handbook)*
+- [docs/SRS.md](docs/SRS.md) *(IEEE 830 / ISO 29148 Software Requirements Specification)*
+- [docs/UML_DIAGRAMS.md](docs/UML_DIAGRAMS.md) *(Component, Class, ER, Sequence, State, and Flow diagrams)*
+- [SECURITY.md](SECURITY.md)
 - [docs/audit.md](docs/audit.md)
 - [docs/architecture.md](docs/architecture.md)
 - [docs/api.md](docs/api.md)
