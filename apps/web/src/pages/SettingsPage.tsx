@@ -1,9 +1,10 @@
-import { CheckCircle2, Download, Phone, Save, Server, Trash2 } from 'lucide-react';
+import { CheckCircle2, Download, Phone, RefreshCw, Save, Server, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { convertLandArea, type SoilTypeKey, type WaterNeed } from '@mitti-mitra/agri-core';
 import { apiFetch } from '../lib/api';
 import { db, eraseAllLocalData, exportAllData, type FarmRecord, type FieldRecord } from '../lib/db';
+import { flushSyncQueue } from '../lib/syncClient';
 import { LANGUAGE_OPTIONS } from '../lib/i18n';
 import { DISTRICT_PRESETS, STATES } from '../lib/locations';
 
@@ -26,6 +27,15 @@ export function SettingsPage({ onReset }: { onReset: () => void }) {
   const [providers, setProviders] = useState<ProviderStatusItem[]>([]);
   const [apiConnected, setApiConnected] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
+
+  const runSync = async () => {
+    setSyncing(true);
+    const res = await flushSyncQueue();
+    setSyncing(false);
+    setSyncMsg(res.message);
+  };
 
   // Edit farm/field state
   const [farm, setFarm] = useState<FarmRecord | null>(null);
@@ -238,6 +248,26 @@ export function SettingsPage({ onReset }: { onReset: () => void }) {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Offline Sync Queue */}
+      <section className="rounded-2xl border border-mm-border bg-white p-4 shadow-sm space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold text-mm-ink">Offline Synchronization</h2>
+          <button
+            type="button"
+            onClick={runSync}
+            disabled={syncing}
+            className="tap-target inline-flex items-center gap-1.5 rounded-xl bg-mm-primary px-4 py-2 text-sm font-semibold text-white"
+          >
+            <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} aria-hidden />
+            {syncing ? 'Syncing…' : 'Sync Now'}
+          </button>
+        </div>
+        <p className="text-xs text-mm-muted">
+          Flushes pending IndexedDB events idempotently to <code>POST /api/v3/sync</code> with conflict detection.
+        </p>
+        {syncMsg && <p className="text-sm font-semibold text-mm-primary">{syncMsg}</p>}
       </section>
 
       {/* Honest Backend Provider Status */}
