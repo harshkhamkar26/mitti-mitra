@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Pre-commit secret scan hook — enable locally via: git config core.hooksPath .githooks
+npm run --silent secret-scan
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --config=.gitleaks.toml
+fi
