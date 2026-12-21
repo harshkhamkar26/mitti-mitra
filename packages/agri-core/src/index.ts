@@ -6,3 +6,4 @@ export * from './irrigation.js';
 export * from './fertilizer.js';
 export * from './calendar.js';
 export * from './ledger.js';
+export * from './analytics.js';

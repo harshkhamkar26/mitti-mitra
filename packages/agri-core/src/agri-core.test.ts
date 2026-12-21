@@ -4,8 +4,10 @@ import {
   computeFertilizerPlan,
   computeIrrigationAdvice,
   computeKcForDay,
+  computePerAcreProfit,
   computeSoilWaterCapacity,
   computeWeatherAlerts,
+  compareSoilReports,
   convertLandArea,
   estimateSoilFromObservation,
   generateCropCalendar,
@@ -220,5 +222,38 @@ describe('agri-core: crop calendar & ledger parser', () => {
     const sale = parseLedgerEntry('Sold wheat 18000 rupees');
     expect(sale.type).toBe('income');
     expect(sale.amountInr).toBe(18000);
+  });
+});
+
+describe('agri-core: soil comparison & per-acre profit analytics', () => {
+  it('computes deltas and status shifts between previous and current soil reports', () => {
+    const rows = compareSoilReports(
+      { n: { value: 240, provenance: 'measured' }, ph: { value: 6.8, provenance: 'measured' } },
+      { n: { value: 300, provenance: 'measured' }, ph: { value: 6.8, provenance: 'measured' } }
+    );
+    const nRow = rows.find((r) => r.parameter === 'n')!;
+    expect(nRow.delta).toBe(60);
+    expect(nRow.direction).toBe('up');
+    expect(nRow.previousStatus).toBe('low');
+    expect(nRow.currentStatus).toBe('medium');
+
+    const phRow = rows.find((r) => r.parameter === 'ph')!;
+    expect(phRow.direction).toBe('unchanged');
+  });
+
+  it('computes per-acre expense, income, net profit, and MSP break-even yield', () => {
+    const s = computePerAcreProfit(
+      [
+        { type: 'expense', amountInr: 10440 },
+        { type: 'income', amountInr: 20440 },
+      ],
+      2,
+      2610
+    );
+    expect(s.netProfitInr).toBe(10000);
+    expect(s.expensePerAcreInr).toBe(5220);
+    expect(s.netProfitPerAcreInr).toBe(5000);
+    expect(s.breakEvenQuintalsTotal).toBe(4);
+    expect(s.breakEvenQuintalsPerAcre).toBe(2);
   });
 });
