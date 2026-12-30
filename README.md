@@ -89,3 +89,7 @@ The original zip audit flagged a hardcoded Gemini API key inside `1.html`. That 
 - [docs/open-questions.md](docs/open-questions.md)
 - [TRANSLATION_REVIEW.md](TRANSLATION_REVIEW.md)
 - [docs/PROGRESS.md](docs/PROGRESS.md)
+
+---
+
+*Part of Harsh Khamkar's **Web Apps & Products** track — browse [more projects in this topic](https://github.com/harshkhamkar26?tab=repositories&q=topic%3Aweb-app) or return to the [GitHub Profile](https://github.com/harshkhamkar26).*
